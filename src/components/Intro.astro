@@ -1,0 +1,33 @@
+---
+// Wordmark melar masuk, maksimal 1 detik, sekali per sesi. Dikendalikan oleh motion.ts.
+---
+
+<div class="intro" data-intro hidden aria-hidden="true">
+  <span class="intro__kata">rajoel</span>
+</div>
+
+<style>
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    background: var(--orange);
+    color: var(--ink);
+    pointer-events: none;
+  }
+  .intro[hidden] {
+    display: none;
+  }
+  :global(html.intro-awal) .intro[hidden] {
+    display: grid;
+  }
+  .intro__kata {
+    font-family: var(--font-melar);
+    font-stretch: 62%;
+    font-size: clamp(96px, 26vw, 420px);
+    letter-spacing: var(--tracking);
+    line-height: 0.85;
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="halaman tidak ada">
+  <section class="hilang" data-tema="orange">
+    <h1 class="hilang__judul display">404</h1>
+    <p>Halaman ini tidak ada. Mungkin tautannya salah ketik.</p>
+    <a class="display" href="/">kembali ke beranda</a>
+  </section>
+</Layout>
+
+<style>
+  .hilang {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 24px;
+    padding: var(--margin);
+  }
+  .hilang__judul {
+    font-size: 40vw;
+    line-height: 0.75;
+  }
+  .hilang a {
+    font-size: clamp(32px, 4vw, 64px);
+  }
+</style>

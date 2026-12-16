@@ -1,0 +1,41 @@
+---
+// Satu baris, tiga kata: rata kiri, tengah, kanan. Tidak pernah dibungkus ke baris baru.
+interface Props {
+  kiri: string;
+  tengah: string;
+  kanan: string;
+  as?: "p" | "h2" | "div";
+  class?: string;
+}
+const { kiri, tengah, kanan, as: Tag = "p", class: kelas } = Astro.props;
+---
+
+<Tag class:list={["spread display", kelas]}>
+  <span>{kiri}</span>
+  <span>{tengah}</span>
+  <span>{kanan}</span>
+</Tag>
+
+<style>
+  .spread {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.4em;
+    white-space: nowrap;
+    font-size: clamp(22px, 3.3vw, 52px);
+    line-height: 1;
+    padding-block: 0.32em;
+    border-bottom: 1px solid currentColor;
+  }
+  .spread span {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .spread span:nth-child(2) {
+    text-align: center;
+  }
+  .spread span:nth-child(3) {
+    text-align: right;
+  }
+</style>

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+test-results/
+playwright-report/
+.scratch/
+
+# Bahan mentah di root: PDF asli memuat nomor HP, foto asli belum dibersihkan.
+/*.pdf
+/*.png
+/*.jpg
+/*.JPG
+/*.jpeg
+/*.JPEG

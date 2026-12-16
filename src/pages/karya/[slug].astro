@@ -1,0 +1,258 @@
+---
+import { render } from "astro:content";
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import SpreadLine from "../../components/SpreadLine.astro";
+import Sticker from "../../components/Sticker.astro";
+import GambarKarya from "../../components/GambarKarya.astro";
+import PrototypeFrame from "../../components/PrototypeFrame.astro";
+import Footer from "../../components/Footer.astro";
+import { semuaKarya, LABEL_KATEGORI, LABEL_SUMBER, type Karya, nomorUrut } from "../../lib/karya";
+
+export async function getStaticPaths() {
+  const daftar = await semuaKarya();
+  return daftar.map((karya) => ({
+    params: { slug: karya.id },
+    props: { karya, berikutnya: daftar.find((k) => k.id === karya.data.next)! },
+  }));
+}
+
+interface Props {
+  karya: Karya;
+  berikutnya: Karya;
+}
+const { karya, berikutnya } = Astro.props;
+const d = karya.data;
+const { Content } = await render(karya);
+---
+
+<Layout title={d.title} description={d.summary}>
+  <article>
+    <header class="cs-atas" data-tema="paper">
+      <SpreadLine kiri={LABEL_KATEGORI[d.category]} tengah={LABEL_SUMBER[d.source]} kanan={String(d.year)} />
+      <h1 class="cs-atas__judul display" data-reveal="baris">{d.title}</h1>
+      <dl class="cs-meta">
+        <div><dt class="meta">peran</dt><dd>{d.role}</dd></div>
+        <div><dt class="meta">durasi</dt><dd>{d.duration}</dd></div>
+        <div><dt class="meta">tahun</dt><dd>{d.year}</dd></div>
+        {d.award && <div><dt class="meta">prestasi</dt><dd><Sticker besar>{d.award}</Sticker></dd></div>}
+      </dl>
+    </header>
+
+    <figure class="cs-cover">
+      <GambarKarya karya={karya} rasio="16 / 9" widths={[800, 1400, 2000]} sizes="100vw" muat="eager" />
+    </figure>
+
+    <section class="cs-ideas grid" data-tema="paper" aria-labelledby="judul-ideas">
+      <h2 id="judul-ideas" class="cs-label display">ideas?</h2>
+      <div class="prosa cs-ideas__teks"><Content /></div>
+    </section>
+
+    {
+      d.proses.length > 0 && (
+        <section class="cs-proses" data-tema="orange" aria-labelledby="judul-proses">
+          <h2 id="judul-proses" class="cs-label display">proses desain</h2>
+          <ol class="grid cs-proses__daftar">
+            {d.proses.map((langkah, i) => (
+              <li>
+                <span class="cs-proses__nomor display">{nomorUrut(i + 1)}</span>
+                <p>{langkah}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    {
+      d.gallery.length > 0 && (
+        <section class="cs-galeri grid" data-tema="paper" aria-label="Galeri">
+          {d.gallery.map((g, i) => (
+            <figure class:list={["cs-galeri__item", { lebar: g.lebar, geser: !g.lebar && i % 2 === 1 }]} data-reveal="gambar">
+              <Image src={g.src} alt={g.alt} widths={[600, 1000, 1600]} sizes={g.lebar ? "100vw" : "(max-width: 767px) 100vw, 50vw"} />
+              <span class="sapuan" aria-hidden="true" />
+            </figure>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      d.prototype && (
+        <section class="cs-prototype" data-tema="gelap" aria-labelledby="judul-prototype">
+          <h2 id="judul-prototype" class="cs-label display">coba alurnya</h2>
+          <PrototypeFrame url={d.prototype} judul={`Prototype ${d.title}`} />
+        </section>
+      )
+    }
+
+    {
+      (d.improvement || d.catatanAi) && (
+        <section class="cs-refleksi grid" data-tema="paper" aria-label="Refleksi">
+          {d.improvement && (
+            <div>
+              <h2 class="cs-label display">improvement</h2>
+              <p>{d.improvement}</p>
+            </div>
+          )}
+          {d.catatanAi && (
+            <div>
+              <h2 class="cs-label display">catatan ai</h2>
+              <p>{d.catatanAi}</p>
+            </div>
+          )}
+        </section>
+      )
+    }
+  </article>
+
+  <a class="cs-berikutnya" data-tema="gelap" href={`/karya/${berikutnya.id}/`} data-judul-tujuan={berikutnya.data.title}>
+    <span class="meta">karya berikutnya</span>
+    <span class="cs-berikutnya__judul display">{berikutnya.data.title}</span>
+  </a>
+  <Footer slot="footer" />
+</Layout>
+
+<style>
+  .cs-atas {
+    padding: calc(var(--nav-tinggi) + clamp(32px, 5vw, 80px)) var(--margin) clamp(40px, 5vw, 72px);
+  }
+  .cs-atas__judul {
+    margin-top: clamp(32px, 4vw, 64px);
+    font-size: clamp(80px, 15vw, 260px);
+  }
+  .cs-meta {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gutter);
+    margin-top: clamp(32px, 4vw, 56px);
+    border-top: 1px solid var(--ink);
+    padding-top: 16px;
+  }
+  .cs-meta dd {
+    margin-top: 6px;
+    font-family: var(--font-display);
+    font-size: clamp(20px, 1.8vw, 28px);
+    line-height: 1.1;
+  }
+  .cs-cover :global(.gambar-karya[data-latar="orange"] img) {
+    padding: 4% 0 0;
+  }
+  .cs-label {
+    font-size: clamp(48px, 6vw, 104px);
+  }
+  .cs-ideas {
+    padding-block: clamp(64px, 9vw, 140px);
+    row-gap: 32px;
+  }
+  .cs-ideas .cs-label {
+    grid-column: 1 / 5;
+  }
+  .cs-ideas__teks {
+    grid-column: 6 / 12;
+    font-size: 18px;
+  }
+  .cs-proses {
+    padding: clamp(64px, 9vw, 140px) 0;
+  }
+  .cs-proses .cs-label {
+    padding-inline: var(--margin);
+  }
+  .cs-proses__daftar {
+    margin-top: clamp(32px, 4vw, 64px);
+    row-gap: 40px;
+  }
+  .cs-proses__daftar li {
+    grid-column: span 4;
+    border-top: 1px solid var(--ink);
+    padding-top: 16px;
+  }
+  .cs-proses__nomor {
+    display: block;
+    font-size: clamp(72px, 9vw, 150px);
+    margin-bottom: 20px;
+  }
+  .cs-galeri {
+    padding-block: clamp(64px, 8vw, 120px);
+    row-gap: var(--gutter);
+    align-items: start;
+  }
+  .cs-galeri__item {
+    position: relative;
+    overflow: hidden;
+    grid-column: span 6;
+  }
+  .cs-galeri__item.lebar {
+    grid-column: 1 / -1;
+  }
+  .cs-galeri__item.geser {
+    margin-top: 12vw;
+  }
+  .cs-galeri__item :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .cs-galeri .sapuan {
+    position: absolute;
+    inset: 0;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .cs-prototype {
+    padding-block: clamp(64px, 9vw, 140px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+    text-align: center;
+  }
+  .cs-refleksi {
+    padding-block: clamp(64px, 9vw, 140px);
+    row-gap: 48px;
+  }
+  .cs-refleksi > div {
+    grid-column: span 6;
+  }
+  .cs-refleksi p {
+    margin-top: 20px;
+    max-width: 50ch;
+    font-size: 18px;
+  }
+  .cs-berikutnya {
+    display: block;
+    padding: clamp(48px, 6vw, 96px) var(--margin);
+    text-decoration: none;
+    border-bottom: 1px solid var(--paper);
+  }
+  .cs-berikutnya__judul {
+    display: block;
+    margin-top: 16px;
+    font-size: clamp(72px, 14vw, 240px);
+    text-decoration: underline transparent;
+    text-decoration-thickness: 0.04em;
+    text-underline-offset: 0.12em;
+    transition: text-decoration-color 0.3s var(--ease-keluar);
+  }
+  .cs-berikutnya:hover .cs-berikutnya__judul,
+  .cs-berikutnya:focus-visible .cs-berikutnya__judul {
+    text-decoration-color: var(--orange);
+  }
+
+  @media (max-width: 1023px) {
+    .cs-meta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 24px;
+    }
+    .cs-ideas .cs-label,
+    .cs-ideas__teks,
+    .cs-proses__daftar li,
+    .cs-galeri__item,
+    .cs-refleksi > div {
+      grid-column: 1 / -1;
+    }
+    .cs-galeri__item.geser {
+      margin-top: 0;
+    }
+  }
+</style>

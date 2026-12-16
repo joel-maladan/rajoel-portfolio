@@ -1,0 +1,95 @@
+---
+import SpreadLine from "./SpreadLine.astro";
+import Ikon from "./Ikon.astro";
+import { profil } from "../data/profil";
+const { kontak } = profil;
+---
+
+<footer id="kontak" class="footer" data-tema="orange" aria-labelledby="judul-kontak">
+  <div class="footer__atas">
+    <SpreadLine kiri="kontak" tengah={profil.kota} kanan={profil.tahun} />
+  </div>
+  <div class="grid footer__isi">
+    <h2 id="judul-kontak" class="footer__judul display" data-reveal="baris">ayo ngobrol</h2>
+    <a class="footer__email display" href={`mailto:${kontak.email}`}>{kontak.email}</a>
+    <ul class="footer__sosmed">
+      <li><a href={kontak.instagram.url} rel="me noopener" target="_blank"><Ikon nama="instagram" />{kontak.instagram.label}</a></li>
+      <li><a href={kontak.linkedin.url} rel="me noopener" target="_blank"><Ikon nama="linkedin" />{kontak.linkedin.label}</a></li>
+    </ul>
+    <a class="footer__pdf display" href={profil.pdf} download>unduh pdf portofolio</a>
+  </div>
+  <p class="footer__bawah meta">
+    <span>&copy; {profil.tahun} {profil.nama.toLowerCase()}</span>
+    <a href="#isi">kembali ke atas</a>
+  </p>
+</footer>
+
+<style>
+  .footer {
+    padding-top: clamp(64px, 9vw, 140px);
+  }
+  .footer__atas {
+    padding-inline: var(--margin);
+  }
+  .footer__isi {
+    margin-top: clamp(40px, 5vw, 80px);
+    row-gap: 40px;
+    align-items: end;
+  }
+  .footer__judul {
+    grid-column: 1 / -1;
+    font-size: clamp(88px, 17vw, 300px);
+  }
+  .footer__email {
+    grid-column: 1 / 9;
+    font-size: clamp(30px, 4.6vw, 80px);
+    line-height: 1;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  .footer__sosmed {
+    grid-column: 9 / 13;
+  }
+  .footer__sosmed a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--ink);
+    font-family: var(--font-display);
+    font-size: 18px;
+    text-decoration: none;
+  }
+  .footer__sosmed a:hover {
+    background: var(--yellow);
+  }
+  .footer__pdf {
+    grid-column: 1 / -1;
+    justify-self: start;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: clamp(30px, 3.6vw, 56px);
+    line-height: 1;
+    padding: 0.22em 0.4em 0.3em;
+    text-decoration: none;
+  }
+  .footer__pdf:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .footer__bawah {
+    display: flex;
+    justify-content: space-between;
+    margin-top: clamp(64px, 8vw, 120px);
+    padding: 16px var(--margin) 20px;
+    border-top: 1px solid var(--ink);
+  }
+
+  @media (max-width: 767px) {
+    .footer__email,
+    .footer__sosmed {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

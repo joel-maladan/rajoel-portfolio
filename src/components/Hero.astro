@@ -1,0 +1,124 @@
+---
+import { Image } from "astro:assets";
+import foto from "../assets/hero/rajoel.webp";
+import Sticker from "./Sticker.astro";
+import SpreadLine from "./SpreadLine.astro";
+import { profil } from "../data/profil";
+---
+
+<section class="hero" data-tema="orange" aria-label="Pembuka">
+  <p class="hero__hantu display" aria-hidden="true">portfo</p>
+
+  <div class="hero__label">
+    <h1 class="hero__wordmark display">{profil.wordmark}</h1>
+    <span class="hero__stiker"><Sticker besar>{profil.peran}</Sticker></span>
+  </div>
+
+  <Image
+    src={foto}
+    alt="Radja Ramadhan tertawa, memakai kacamata bulat dan kemeja cokelat."
+    class="hero__foto"
+    widths={[480, 760, 1100, 1400]}
+    sizes="(max-width: 767px) 90vw, 46vw"
+    loading="eager"
+    fetchpriority="high"
+  />
+
+  <!-- Salinan huruf terakhir di depan foto, supaya wordmark terlihat menembus kepala. -->
+  <p class="hero__label hero__label--depan" aria-hidden="true">
+    <span class="hero__wordmark display">{profil.wordmark}</span>
+  </p>
+
+  <SpreadLine class="hero__spread" kiri={profil.nama.toLowerCase()} tengah={profil.kota} kanan={profil.tahun} />
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: max(100svh, 640px);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero__hantu {
+    position: absolute;
+    right: -0.06em;
+    bottom: -0.2em;
+    z-index: 0;
+    font-size: 41vw;
+    line-height: 0.8;
+    color: var(--orange-tua);
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero__label {
+    position: absolute;
+    left: var(--margin);
+    top: 24svh;
+    z-index: 1;
+  }
+  .hero__wordmark {
+    display: inline-block;
+    font-size: clamp(120px, 30vw, 470px);
+    line-height: 0.8;
+    background: var(--paper);
+    padding: 0.03em 0.1em 0.06em 0.05em;
+  }
+  .hero__label--depan {
+    z-index: 3;
+    pointer-events: none;
+  }
+  .hero__label--depan .hero__wordmark {
+    background: none;
+    clip-path: inset(0 0 0 84%);
+  }
+  .hero__stiker {
+    position: absolute;
+    right: -0.4em;
+    bottom: -1.6em;
+  }
+  .hero__foto {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    width: auto;
+    height: min(100svh, 72vw);
+    max-width: none;
+  }
+  .hero :global(.hero__spread) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    padding-inline: var(--margin);
+    background: var(--orange);
+    border-bottom: 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      min-height: max(100svh, 600px);
+    }
+    .hero__hantu {
+      font-size: 62vw;
+      bottom: 6vh;
+    }
+    .hero__label {
+      top: 18svh;
+    }
+    .hero__wordmark {
+      font-size: 31vw;
+    }
+    .hero__stiker {
+      right: auto;
+      left: 0;
+      bottom: -2em;
+    }
+    .hero__foto {
+      right: -14vw;
+      height: min(58svh, 130vw);
+    }
+  }
+</style>

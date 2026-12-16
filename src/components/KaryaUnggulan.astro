@@ -1,0 +1,108 @@
+---
+import SpreadLine from "./SpreadLine.astro";
+import Sticker from "./Sticker.astro";
+import GambarKarya from "./GambarKarya.astro";
+import { LABEL_KATEGORI, type Karya, nomorUrut } from "../lib/karya";
+
+interface Props {
+  karya: Karya[];
+}
+const { karya } = Astro.props;
+const rasio = ["4 / 3", "3 / 4", "4 / 5"];
+---
+
+<section class="unggulan" data-tema="paper" aria-labelledby="judul-unggulan">
+  <div class="unggulan__atas">
+    <h2 id="judul-unggulan" class="sr-only">Karya pilihan</h2>
+    <SpreadLine kiri="karya" tengah="pilihan" kanan={nomorUrut(karya.length)} />
+  </div>
+  <ol class="grid unggulan__daftar">
+    {
+      karya.map((k, i) => (
+        <li class={`unggulan__item unggulan__item--${i + 1}`}>
+          <a href={`/karya/${k.id}/`} class="unggulan__tautan" data-judul-tujuan={k.data.title}>
+            <GambarKarya karya={k} rasio={rasio[i] ?? "4 / 3"} widths={[480, 800, 1200]} sizes="(max-width: 767px) 100vw, 55vw" />
+            <div class="unggulan__teks">
+              <span class="meta">{nomorUrut(i + 1)}</span>
+              <h3 class="unggulan__judul display">{k.data.title}</h3>
+              <p class="unggulan__info">
+                <span class="meta">
+                  {LABEL_KATEGORI[k.data.category]}, {k.data.year}
+                </span>
+                {k.data.award && <Sticker>{k.data.award}</Sticker>}
+              </p>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .unggulan {
+    padding-block: clamp(80px, 10vw, 160px) clamp(56px, 7vw, 120px);
+  }
+  .unggulan__atas {
+    padding-inline: var(--margin);
+  }
+  .unggulan__daftar {
+    margin-top: clamp(48px, 6vw, 96px);
+    row-gap: 72px;
+  }
+  .unggulan__tautan {
+    display: block;
+    text-decoration: none;
+  }
+  .unggulan__tautan:hover :global(img) {
+    transform: scale(1.03);
+  }
+  .unggulan__tautan:hover .unggulan__judul {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  .unggulan__teks {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 16px;
+    row-gap: 6px;
+    align-items: baseline;
+    margin-top: 16px;
+  }
+  .unggulan__judul {
+    font-size: clamp(40px, 4.6vw, 76px);
+  }
+  .unggulan__info {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+  }
+  .unggulan__item--1 {
+    grid-column: 1 / 8;
+  }
+  .unggulan__item--2 {
+    grid-column: 9 / 13;
+    margin-top: 22vw;
+  }
+  .unggulan__item--3 {
+    grid-column: 3 / 7;
+    margin-top: -8vw;
+  }
+
+  @media (max-width: 767px) {
+    .unggulan__item--1,
+    .unggulan__item--2,
+    .unggulan__item--3 {
+      grid-column: 1 / -1;
+      margin-top: 0;
+    }
+    .unggulan__item--2 {
+      grid-column: 2 / -1;
+    }
+    .unggulan__item--3 {
+      grid-column: 1 / 4;
+    }
+  }
+</style>

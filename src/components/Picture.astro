@@ -1,0 +1,142 @@
+---
+import { Image } from "astro:assets";
+import { fotoDokumentasi } from "../data/picture";
+
+// Posisi foto di desktop, dalam persen lebar dan tinggi section. Dipakai berurutan.
+const posisi = [
+  { kiri: 5, atas: 14 },
+  { kiri: 58, atas: 42 },
+  { kiri: 34, atas: 4 },
+  { kiri: 72, atas: 8 },
+  { kiri: 16, atas: 58 },
+  { kiri: 40, atas: 64 },
+  { kiri: 70, atas: 66 },
+  { kiri: 4, atas: 74 },
+  { kiri: 60, atas: 2 },
+  { kiri: 26, atas: 36 },
+];
+const lebar = { kecil: 15, sedang: 21, besar: 28 };
+---
+
+<section class="picture" data-tema="gelap" aria-labelledby="judul-picture">
+  <h2 id="judul-picture" class="picture__kata" data-melar>picture</h2>
+  <ul class="picture__foto" tabindex="0" aria-label="Foto dokumentasi, geser untuk melihat semua">
+    {
+      fotoDokumentasi.map((f, i) => {
+        const p = posisi[i % posisi.length];
+        return (
+          <li
+            class="foto"
+            data-lapis={f.lapis}
+            data-kecepatan={f.kecepatan}
+            style={`--kiri: ${p.kiri}%; --atas: ${p.atas}%; --lebar: ${lebar[f.ukuran]}vw;`}
+          >
+            <figure>
+              <Image src={f.src} alt={f.alt} widths={[400, 700, 1000]} sizes="(max-width: 767px) 78vw, 28vw" />
+              <figcaption class="meta">
+                {f.caption.map((baris) => (
+                  <span>{baris}</span>
+                ))}
+              </figcaption>
+            </figure>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+<style>
+  .picture {
+    position: relative;
+    height: max(118vh, 820px);
+    overflow: hidden;
+  }
+  .picture__kata {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    z-index: 2;
+    transform: translateY(-50%);
+    font-family: var(--font-melar);
+    font-stretch: 100%;
+    font-weight: 400;
+    font-size: 30vw;
+    letter-spacing: var(--tracking);
+    line-height: 0.8;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .picture__foto {
+    position: absolute;
+    inset: 0;
+  }
+  .foto {
+    position: absolute;
+    left: var(--kiri);
+    top: var(--atas);
+    width: var(--lebar);
+    z-index: 3;
+  }
+  .foto[data-lapis="belakang"] {
+    z-index: 1;
+  }
+  .foto figure {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .foto :global(img) {
+    width: 100%;
+    height: auto;
+    transition: transform 0.5s var(--ease-keluar);
+  }
+  .foto:hover :global(img) {
+    transform: translateY(-8px);
+  }
+  .foto figcaption {
+    flex: none;
+    width: 9em;
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  @media (max-width: 767px) {
+    .picture {
+      height: auto;
+      padding-block: 64px 48px;
+    }
+    .picture__kata {
+      position: static;
+      transform: none;
+      font-size: 31vw;
+      text-align: left;
+      padding-inline: var(--margin);
+    }
+    .picture__foto {
+      position: static;
+      display: flex;
+      gap: var(--gutter);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 32px var(--margin) 8px;
+      scrollbar-width: none;
+    }
+    .foto {
+      position: static;
+      flex: 0 0 78vw;
+      width: auto;
+      scroll-snap-align: start;
+    }
+    .foto figure {
+      flex-direction: column;
+    }
+    .foto figcaption {
+      width: auto;
+    }
+  }
+</style>

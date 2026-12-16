@@ -1,0 +1,25 @@
+---
+// Tirai oranye untuk transisi halaman. Dikendalikan oleh motion.ts.
+---
+
+<div class="tirai" data-tirai aria-hidden="true" transition:persist>
+  <span class="tirai__judul display" data-tirai-judul></span>
+</div>
+
+<style>
+  .tirai {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: flex-end;
+    padding: var(--margin);
+    background: var(--orange);
+    color: var(--ink);
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .tirai__judul {
+    font-size: clamp(64px, 14vw, 240px);
+  }
+</style>

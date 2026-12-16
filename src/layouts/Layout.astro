@@ -1,0 +1,86 @@
+---
+import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
+import Nav from "../components/Nav.astro";
+import Intro from "../components/Intro.astro";
+import Tirai from "../components/Tirai.astro";
+import { profil } from "../data/profil";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title,
+  description = "Portofolio Radja Ramadhan, graphic dan ui/ux designer dari Semarang. Karya ui/ux, branding, poster, dan media sosial.",
+  ogImage = "/og.png",
+} = Astro.props;
+
+const judul = title ? `${title} | rajoel` : `rajoel | ${profil.nama}, ${profil.peran}`;
+const kanonik = new URL(Astro.url.pathname, Astro.site);
+const gambarOg = new URL(ogImage, Astro.site);
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{judul}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={kanonik} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ff583b" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={judul} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={kanonik} />
+    <meta property="og:image" content={gambarOg} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href="/fonts/archivo-narrow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script is:inline>
+      // Tandai <html> sebelum render supaya elemen yang akan dianimasikan tidak berkedip.
+      // Kalau motion.ts gagal dimuat, tanda ini dicabut setelah 3 detik agar konten tetap terlihat.
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("gerak");
+        try {
+          if (!sessionStorage.getItem("rajoel-intro")) document.documentElement.classList.add("intro-awal");
+        } catch (e) {}
+        setTimeout(function () {
+          if (!document.documentElement.dataset.motionSiap) document.documentElement.classList.remove("gerak", "intro-awal");
+        }, 3000);
+      }
+    </script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="lewati" href="#isi">lewati ke konten</a>
+    <Intro />
+    <Tirai />
+    <Nav />
+    <main id="isi">
+      <slot />
+    </main>
+    <slot name="footer" />
+    <script>
+      import { mulaiMotion } from "../scripts/motion";
+      import { mulaiNav } from "../scripts/nav";
+      import { mulaiTabs } from "../scripts/tabs";
+      import { mulaiPrototype } from "../scripts/prototype";
+
+      document.addEventListener("astro:page-load", () => {
+        mulaiNav();
+        mulaiTabs();
+        mulaiPrototype();
+        mulaiMotion();
+      });
+    </script>
+  </body>
+</html>

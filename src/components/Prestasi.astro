@@ -1,0 +1,81 @@
+---
+import SpreadLine from "./SpreadLine.astro";
+import Sticker from "./Sticker.astro";
+import { pengalaman, pencapaian, pendidikan, type Baris } from "../data/prestasi";
+
+const kolom: { judul: string; baris: Baris[] }[] = [
+  { judul: "pengalaman", baris: pengalaman },
+  { judul: "prestasi", baris: pencapaian },
+  { judul: "pendidikan", baris: pendidikan },
+];
+---
+
+<section class="prestasi" data-tema="orange" aria-labelledby="judul-prestasi">
+  <div class="prestasi__atas">
+    <h2 id="judul-prestasi" class="sr-only">Pengalaman, prestasi, dan pendidikan</h2>
+    <SpreadLine kiri="jejak" tengah="2023" kanan="2026" />
+  </div>
+  <div class="grid prestasi__kolom">
+    {
+      kolom.map((k) => (
+        <div class="kolom">
+          <h3 class="kolom__judul display">{k.judul}</h3>
+          <ol>
+            {k.baris.map((b) => (
+              <li>
+                {b.peringkat && <Sticker>{b.peringkat}</Sticker>}
+                <p class="baris__judul display">{b.judul}</p>
+                <p class="baris__peran">{b.peran}</p>
+                <p class="meta">{b.waktu}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .prestasi {
+    padding-block: clamp(64px, 9vw, 140px);
+  }
+  .prestasi__atas {
+    padding-inline: var(--margin);
+  }
+  .prestasi__kolom {
+    margin-top: clamp(40px, 5vw, 80px);
+    row-gap: 56px;
+  }
+  .kolom {
+    grid-column: span 4;
+  }
+  .kolom__judul {
+    font-size: clamp(44px, 5.2vw, 84px);
+    padding-bottom: 0.18em;
+  }
+  .kolom li {
+    border-top: 1px solid var(--ink);
+    padding: 18px 0 22px;
+  }
+  .kolom li :global(.sticker) {
+    margin-bottom: 12px;
+  }
+  .baris__judul {
+    font-size: clamp(26px, 2.4vw, 36px);
+    line-height: 0.95;
+  }
+  .baris__peran {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+  .kolom .meta {
+    margin-top: 4px;
+  }
+
+  @media (max-width: 1023px) {
+    .kolom {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

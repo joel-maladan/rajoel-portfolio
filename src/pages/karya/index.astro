@@ -1,0 +1,34 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import SpreadLine from "../../components/SpreadLine.astro";
+import TabKategori from "../../components/TabKategori.astro";
+import Footer from "../../components/Footer.astro";
+import { semuaKarya } from "../../lib/karya";
+
+const karya = await semuaKarya();
+---
+
+<Layout title="karya" description="Semua karya Radja Ramadhan per kategori: ui/ux, branding, poster, dan social media.">
+  <section class="karya-atas" data-tema="paper">
+    <SpreadLine kiri="karya" tengah="4 kategori" kanan={`${karya.length} karya`} />
+    <h1 class="karya-atas__judul display" data-reveal="baris">semua karya</h1>
+  </section>
+  <section class="karya-tab" data-tema="paper" aria-label="Karya per kategori">
+    <h2 class="sr-only">Karya per kategori</h2>
+    <TabKategori karya={karya} mode="lengkap" />
+  </section>
+  <Footer slot="footer" />
+</Layout>
+
+<style>
+  .karya-atas {
+    padding: calc(var(--nav-tinggi) + clamp(40px, 6vw, 96px)) var(--margin) clamp(48px, 6vw, 96px);
+  }
+  .karya-atas__judul {
+    margin-top: clamp(32px, 4vw, 64px);
+    font-size: clamp(88px, 17vw, 300px);
+  }
+  .karya-tab {
+    padding-bottom: clamp(80px, 10vw, 160px);
+  }
+</style>

@@ -1,0 +1,217 @@
+---
+import Sticker from "./Sticker.astro";
+import GambarKarya from "./GambarKarya.astro";
+import { kelompokPerKategori, LABEL_KATEGORI, LABEL_SUMBER, type Karya } from "../lib/karya";
+
+// Tab map bertumpuk per kategori.
+// mode "preview": semua tertutup saat dimuat, karya unggulan tidak diulang, ada tautan "lihat semua".
+// mode "lengkap": tab pertama atau tab dari hash URL terbuka, daftar lengkap.
+interface Props {
+  karya: Karya[];
+  mode: "preview" | "lengkap";
+}
+const { karya, mode } = Astro.props;
+const grup = kelompokPerKategori(karya).map((g, i) => ({
+  ...g,
+  terbuka: mode === "lengkap" && i === 0,
+  total: g.karya.length,
+  tampil: mode === "preview" ? g.karya.filter((k) => !k.data.featured) : g.karya,
+}));
+const awalan = mode === "preview" ? "pratinjau-" : "";
+---
+
+<div class="tabs" data-tabs data-mode={mode}>
+  {
+    grup.map((g, i) => (
+      <section class="tab" id={mode === "lengkap" ? g.kategori : undefined} data-tab={g.kategori} data-terbuka={String(g.terbuka)} style={`--i: ${i}`}>
+        <h3 class="tab__judul">
+          <button
+            type="button"
+            class="tab__tombol"
+            id={`${awalan}tombol-${g.kategori}`}
+            aria-expanded={g.terbuka ? "true" : "false"}
+            aria-controls={`${awalan}panel-${g.kategori}`}
+            aria-label={`${g.label}, ${g.total} karya`}
+          >
+            <span class="tab__telinga meta">
+              <span>{g.nomor}</span>
+              <span>{g.total} karya</span>
+            </span>
+            <span class="tab__nama display">{g.label}</span>
+          </button>
+        </h3>
+        <div class="tab__panel" id={`${awalan}panel-${g.kategori}`} role="region" aria-labelledby={`${awalan}tombol-${g.kategori}`} inert={!g.terbuka}>
+          <div class="tab__isi">
+            {g.tampil.length > 0 ? (
+              <ul class="tab__daftar">
+                {g.tampil.map((k) => (
+                  <li>
+                    <a href={`/karya/${k.id}/`} class="kartu" data-judul-tujuan={k.data.title}>
+                      <GambarKarya karya={k} widths={[400, 700]} sizes="(max-width: 767px) 100vw, 30vw" />
+                      <h4 class="kartu__judul display">{k.data.title}</h4>
+                      <p class="meta">
+                        {LABEL_KATEGORI[k.data.category]}, {k.data.year}
+                      </p>
+                      <p class="kartu__stiker">
+                        {k.data.award && <Sticker>{k.data.award}</Sticker>}
+                        {k.data.source === "tugas-kuliah" && <Sticker>{LABEL_SUMBER["tugas-kuliah"]}</Sticker>}
+                      </p>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="tab__kosong">Karya {g.label} pilihan sudah tampil di atas.</p>
+            )}
+            {mode === "preview" && (
+              <a class="tab__semua display" href={`/karya/#${g.kategori}`}>
+                lihat semua {g.label}
+              </a>
+            )}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .tabs {
+    --telinga: 34px;
+    padding-top: var(--telinga);
+  }
+  .tab {
+    position: relative;
+    background: var(--paper);
+    border-top: 1px solid var(--ink);
+  }
+  .tab[data-terbuka="true"] {
+    background: var(--orange);
+  }
+  .tab__judul {
+    font-weight: 400;
+  }
+  .tab__tombol {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding-inline: var(--margin);
+  }
+  .tab__telinga {
+    position: absolute;
+    top: calc(var(--telinga) * -1);
+    left: calc(var(--margin) + var(--i) * min(19%, 220px));
+    height: var(--telinga);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0 14px;
+    background: inherit;
+    border: 1px solid var(--ink);
+    border-bottom: 0;
+    background-color: var(--paper);
+  }
+  .tab[data-terbuka="true"] .tab__telinga {
+    background-color: var(--orange);
+  }
+  .tab__nama {
+    display: block;
+    font-size: clamp(76px, 13.5vw, 230px);
+    height: 0.66em;
+    padding-top: 0.04em;
+  }
+  .tab[data-terbuka="true"] .tab__nama {
+    height: 0.9em;
+  }
+  .tab__tombol:hover .tab__nama {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.06em;
+  }
+
+  .tab__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+  }
+  .tab[data-terbuka="true"] .tab__panel {
+    grid-template-rows: 1fr;
+  }
+  .tab__isi {
+    min-height: 0;
+    overflow: hidden;
+    padding-inline: var(--margin);
+  }
+  .tab[data-terbuka="true"] .tab__isi {
+    padding-bottom: clamp(32px, 4vw, 64px);
+  }
+  .tab__daftar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+    padding-top: 12px;
+  }
+  .kartu {
+    display: block;
+    text-decoration: none;
+  }
+  .kartu:hover :global(img) {
+    transform: scale(1.03);
+  }
+  .kartu__judul {
+    margin-top: 14px;
+    font-size: clamp(30px, 2.8vw, 44px);
+  }
+  .kartu .meta {
+    margin-top: 6px;
+  }
+  .kartu__stiker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .tab__kosong {
+    padding-top: 12px;
+    max-width: 40ch;
+  }
+  .tab__semua {
+    display: inline-block;
+    margin-top: 28px;
+    font-size: clamp(28px, 3vw, 44px);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  .tabs[data-siap] .tab,
+  .tabs[data-siap] .tab__telinga {
+    transition: background-color 0.4s var(--ease-tinta);
+  }
+  .tabs[data-siap] .tab__nama {
+    transition: height 0.45s var(--ease-tinta);
+  }
+  .tabs[data-siap] .tab__panel {
+    transition: grid-template-rows 0.5s var(--ease-tinta);
+  }
+
+  @media (max-width: 767px) {
+    .tab__daftar {
+      grid-template-columns: 1fr;
+    }
+    .tab__telinga {
+      left: calc(var(--margin) + var(--i) * 18%);
+      gap: 10px;
+      padding: 0 8px;
+    }
+    .tab__telinga span:last-child {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tabs[data-siap] .tab,
+    .tabs[data-siap] .tab__telinga,
+    .tabs[data-siap] .tab__nama,
+    .tabs[data-siap] .tab__panel {
+      transition: none;
+    }
+  }
+</style>

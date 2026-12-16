@@ -1,0 +1,75 @@
+---
+import { Image } from "astro:assets";
+import type { Karya } from "../lib/karya";
+
+// Cover karya. Kalau gambarnya belum ada, tampilkan blok penanda yang jujur.
+interface Props {
+  karya: Karya;
+  widths: number[];
+  sizes: string;
+  rasio?: string;
+  muat?: "eager" | "lazy";
+  class?: string;
+}
+const { karya, widths, sizes, rasio = "4 / 3", muat = "lazy", class: kelas } = Astro.props;
+const { cover, coverAlt, coverLatar, title } = karya.data;
+const pas = coverLatar === "orange" ? "contain" : "cover";
+---
+
+<div class:list={["gambar-karya", kelas]} data-latar={coverLatar} style={`--rasio: ${rasio}`} data-reveal="gambar">
+  {
+    cover ? (
+      <Image src={cover} alt={coverAlt ?? title} widths={widths} sizes={sizes} loading={muat} style={`object-fit: ${pas}`} />
+    ) : (
+      <div class="gambar-karya__menyusul">
+        <span class="meta">{title}</span>
+        <span class="display">gambar menyusul</span>
+      </div>
+    )
+  }
+  <span class="sapuan" aria-hidden="true"></span>
+</div>
+
+<style>
+  .gambar-karya {
+    position: relative;
+    aspect-ratio: var(--rasio);
+    overflow: hidden;
+    background: var(--paper);
+  }
+  .gambar-karya[data-latar="orange"] {
+    background: var(--orange);
+  }
+  .gambar-karya[data-latar="gelap"] {
+    background: var(--ink);
+  }
+  .gambar-karya :global(img) {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s var(--ease-keluar);
+  }
+  .gambar-karya[data-latar="orange"] :global(img) {
+    padding: 6%;
+  }
+  .gambar-karya__menyusul {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(16px, 2vw, 28px);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .gambar-karya__menyusul .display {
+    font-size: clamp(40px, 6vw, 96px);
+  }
+  .sapuan {
+    position: absolute;
+    inset: 0;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Prestasi from "../components/Prestasi.astro";
+import KaryaUnggulan from "../components/KaryaUnggulan.astro";
+import TabKategori from "../components/TabKategori.astro";
+import Picture from "../components/Picture.astro";
+import Footer from "../components/Footer.astro";
+import { semuaKarya } from "../lib/karya";
+
+const karya = await semuaKarya();
+const unggulan = karya.filter((k) => k.data.featured);
+---
+
+<Layout>
+  <Hero />
+  <About />
+  <Prestasi />
+  <KaryaUnggulan karya={unggulan} />
+  <section class="kategori" data-tema="paper" aria-labelledby="judul-kategori">
+    <h2 id="judul-kategori" class="sr-only">Karya per kategori</h2>
+    <TabKategori karya={karya} mode="preview" />
+  </section>
+  <Picture />
+  <Footer slot="footer" />
+</Layout>
+
+<style>
+  .kategori {
+    padding-bottom: clamp(80px, 10vw, 160px);
+  }
+</style>

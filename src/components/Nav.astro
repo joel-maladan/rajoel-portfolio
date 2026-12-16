@@ -1,0 +1,115 @@
+---
+import { profil } from "../data/profil";
+const tautan = [
+  { href: "/karya/", label: "karya" },
+  { href: "/#about", label: "about" },
+  { href: "/#kontak", label: "kontak" },
+];
+---
+
+<header class="nav" data-nav data-warna="terang" transition:persist>
+  <a href="/" class="nav__merek display" aria-label="rajoel, ke beranda">rajoel</a>
+  <nav aria-label="Utama" class="nav__utama">
+    <ul>
+      {tautan.map((t) => <li><a href={t.href}>{t.label}</a></li>)}
+      <li><a href={profil.pdf} download class="nav__pdf">unduh pdf</a></li>
+    </ul>
+  </nav>
+  <button class="nav__tombol" type="button" aria-expanded="false" aria-controls="menu-hp" data-menu-tombol>menu</button>
+  <div class="menu-hp" id="menu-hp" data-menu hidden>
+    <ul>
+      <li><a href="/" class="display">beranda</a></li>
+      {tautan.map((t) => <li><a href={t.href} class="display">{t.label}</a></li>)}
+      <li><a href={profil.pdf} download class="display">unduh pdf</a></li>
+    </ul>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: var(--nav-tinggi);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: var(--margin);
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--ink);
+    transition:
+      transform 0.35s var(--ease-tinta),
+      color 0.25s linear;
+  }
+  .nav[data-warna="gelap"] {
+    color: var(--paper);
+  }
+  .nav[data-sembunyi="true"] {
+    transform: translateY(-100%);
+  }
+  .nav a {
+    text-decoration: none;
+  }
+  .nav a:hover {
+    text-decoration: underline;
+  }
+  .nav__merek {
+    font-size: 26px;
+    line-height: 1;
+  }
+  .nav__utama ul {
+    display: flex;
+    gap: clamp(16px, 2.4vw, 36px);
+  }
+  .nav__pdf {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.3em 0.55em 0.36em;
+  }
+  .nav[data-warna="gelap"] .nav__pdf {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .nav__tombol {
+    display: none;
+  }
+  .menu-hp {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--orange);
+    color: var(--ink);
+    padding: calc(var(--nav-tinggi) + 24px) var(--margin) var(--margin);
+  }
+  .menu-hp ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .menu-hp .display {
+    font-size: clamp(56px, 17vw, 96px);
+    line-height: 0.95;
+  }
+
+  @media (max-width: 767px) {
+    .nav__utama {
+      display: none;
+    }
+    .nav__tombol {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 17px;
+      padding: 8px 0 8px 16px;
+    }
+    .nav:has([data-menu]:not([hidden])) {
+      color: var(--ink);
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav {
+      transition: none;
+    }
+  }
+</style>
