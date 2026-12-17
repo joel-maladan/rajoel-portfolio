@@ -3,15 +3,33 @@ import { Image } from "astro:assets";
 import foto from "../assets/hero/rajoel.webp";
 import Sticker from "./Sticker.astro";
 import SpreadLine from "./SpreadLine.astro";
+import Ikon from "./Ikon.astro";
 import { profil } from "../data/profil";
+import { LEBAR, TINGGI, PIKSEL } from "../data/tanda-tangan";
+
+const huruf = [...profil.wordmark];
 ---
 
 <section class="hero" data-tema="orange" aria-label="Pembuka">
-  <p class="hero__hantu display" aria-hidden="true">portfo</p>
+  <p class="hero__hantu display" aria-hidden="true" data-hero-hantu>portfo</p>
+
+  <!-- Tanda tangan pixel, dilukis berulang di belakang foto dan label. Urutan rect = urutan lukis. -->
+  <svg
+    class="hero__ttd"
+    viewBox={`0 0 ${LEBAR} ${TINGGI}`}
+    shape-rendering="crispEdges"
+    aria-hidden="true"
+    data-hero-ttd
+  >
+    {PIKSEL.map(([x, y]) => <rect x={x} y={y} width="1.02" height="1.02" />)}
+  </svg>
 
   <div class="hero__label">
-    <h1 class="hero__wordmark display">{profil.wordmark}</h1>
+    <h1 class="hero__wordmark display" aria-label={profil.wordmark} data-hero-wordmark>
+      {huruf.map((h) => <span class="huruf" aria-hidden="true">{h}</span>)}
+    </h1>
     <span class="hero__stiker"><Sticker besar>{profil.peran}</Sticker></span>
+    <a class="hero__cta" href={profil.pdf} target="_blank" rel="noopener"><Ikon nama="mata" />lihat portofolio</a>
   </div>
 
   <Image
@@ -26,8 +44,10 @@ import { profil } from "../data/profil";
 
   <!-- Salinan huruf terakhir di depan foto, supaya wordmark terlihat menembus kepala. -->
   <p class="hero__label hero__label--depan" aria-hidden="true">
-    <span class="hero__wordmark display">{profil.wordmark}</span>
+    <span class="hero__wordmark display">{huruf.map((h) => <span class="huruf">{h}</span>)}</span>
   </p>
+
+  <p class="hero__gulir meta" aria-hidden="true" data-hero-gulir>gulir <span class="hero__panah">↓</span></p>
 
   <SpreadLine class="hero__spread" kiri={profil.nama.toLowerCase()} tengah={profil.kota} kanan={profil.tahun} />
 </section>
@@ -50,6 +70,17 @@ import { profil } from "../data/profil";
     pointer-events: none;
     user-select: none;
   }
+  .hero__ttd {
+    position: absolute;
+    left: -4vw;
+    top: 50%;
+    z-index: 0;
+    width: 108vw;
+    height: auto;
+    translate: 0 -55%;
+    fill: #e5432a;
+    pointer-events: none;
+  }
   .hero__label {
     position: absolute;
     left: var(--margin);
@@ -63,18 +94,63 @@ import { profil } from "../data/profil";
     background: var(--paper);
     padding: 0.03em 0.1em 0.06em 0.05em;
   }
+  .huruf {
+    display: inline-block;
+    transform-origin: 50% 100%;
+  }
   .hero__label--depan {
     z-index: 3;
     pointer-events: none;
   }
   .hero__label--depan .hero__wordmark {
     background: none;
-    clip-path: inset(0 0 0 84%);
+  }
+  /* Salinan depan hanya menampilkan huruf terakhir (l) yang menembus kepala. */
+  .hero__label--depan .huruf:not(:last-child) {
+    visibility: hidden;
   }
   .hero__stiker {
     position: absolute;
     right: -0.4em;
     bottom: -1.6em;
+    transform-origin: 0 100%;
+    transition: transform 0.35s var(--ease-tinta);
+  }
+  .hero__stiker :global(.sticker) {
+    transition: box-shadow 0.35s var(--ease-tinta);
+  }
+  /* Stiker mengelupas: terangkat dan miring dari sudut kiri bawah, bayangan ink keras. */
+  @media (hover: hover) {
+    .hero__stiker:hover {
+      transform: rotate(-5deg) translateY(-4px);
+    }
+    .hero__stiker:hover :global(.sticker) {
+      box-shadow: 3px 4px 0 var(--ink);
+    }
+  }
+  .hero__cta {
+    position: absolute;
+    left: 0;
+    top: calc(100% + clamp(64px, 6vw, 88px));
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1;
+    padding: 14px 20px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s linear,
+      color 0.2s linear;
+  }
+  .hero__cta:hover,
+  .hero__cta:focus-visible {
+    background: var(--yellow);
+    color: var(--ink);
   }
   .hero__foto {
     position: absolute;
@@ -84,6 +160,50 @@ import { profil } from "../data/profil";
     width: auto;
     height: min(100svh, 72vw);
     max-width: none;
+    transform-origin: 50% 100%;
+    /* Goyang stop-motion: 4 pose, tiap pose ±170 ms (≈6 fps). Saat di-hover dua kali lebih cepat. */
+    animation: goyang 0.68s steps(1, end) infinite;
+  }
+  @media (hover: hover) {
+    .hero__foto:hover {
+      animation-duration: 0.34s;
+    }
+  }
+  @keyframes goyang {
+    0% {
+      transform: rotate(0deg) translate(0, 0);
+    }
+    25% {
+      transform: rotate(-1.8deg) translate(-4px, 2px);
+    }
+    50% {
+      transform: rotate(1.2deg) translate(3px, -2px);
+    }
+    75% {
+      transform: rotate(-0.6deg) translate(4px, 1px);
+    }
+  }
+  /* Tanda gulir di tengah bawah, tepat di atas baris sebar. Memudar saat halaman digulir (motion.ts). */
+  .hero__gulir {
+    position: absolute;
+    left: 50%;
+    bottom: calc(clamp(22px, 3.3vw, 52px) * 1.64 + 18px);
+    z-index: 4;
+    translate: -50% 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+  }
+  .hero__panah {
+    display: inline-block;
+    font-size: 16px;
+    animation: pantul 0.8s steps(1, end) infinite;
+  }
+  @keyframes pantul {
+    50% {
+      transform: translateY(5px);
+    }
   }
   .hero :global(.hero__spread) {
     position: absolute;
@@ -95,6 +215,17 @@ import { profil } from "../data/profil";
     background: var(--orange);
     border-bottom: 0;
     border-top: 1px solid var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__foto,
+    .hero__panah {
+      animation: none;
+    }
+    .hero__stiker,
+    .hero__stiker :global(.sticker) {
+      transition: none;
+    }
   }
 
   @media (max-width: 767px) {
@@ -115,6 +246,16 @@ import { profil } from "../data/profil";
       right: auto;
       left: 0;
       bottom: -2em;
+    }
+    .hero__cta {
+      top: calc(100% + 64px);
+      font-size: 16px;
+      padding: 12px 16px;
+    }
+    .hero__ttd {
+      left: -30vw;
+      width: 160vw;
+      top: 46%;
     }
     .hero__foto {
       right: -14vw;

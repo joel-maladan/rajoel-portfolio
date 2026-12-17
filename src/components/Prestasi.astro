@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import Sticker from "./Sticker.astro";
 import { pengalaman, pencapaian, pendidikan, type Baris } from "../data/prestasi";
 
@@ -16,13 +17,21 @@ const kolom: { judul: string; baris: Baris[] }[] = [
       kolom.map((k) => (
         <div class="kolom">
           <h3 class="kolom__judul display">{k.judul}</h3>
-          <ol>
+          <ol class="garis">
             {k.baris.map((b) => (
-              <li>
-                {b.peringkat && <Sticker>{b.peringkat}</Sticker>}
-                <p class="baris__judul info">{b.judul}</p>
-                <p class="baris__peran">{b.peran}</p>
-                <p class="meta">{b.waktu}</p>
+              <li class="baris">
+                {b.logo?.bentuk === "kotak" && (
+                  <span class="baris__logo">
+                    <Image src={b.logo.src} alt="" width={112} />
+                  </span>
+                )}
+                <div class="baris__teks">
+                  {b.logo?.bentuk === "lebar" && <Image class="baris__logo-lebar" src={b.logo.src} alt="" height={64} />}
+                  {b.peringkat && <Sticker>{b.peringkat}</Sticker>}
+                  <p class="baris__judul info">{b.judul}</p>
+                  <p class="baris__peran">{b.peran}</p>
+                  <p class="meta">{b.waktu}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -46,11 +55,76 @@ const kolom: { judul: string; baris: Baris[] }[] = [
     font-size: var(--ukuran-dekor);
     padding-bottom: 0.18em;
   }
-  .kolom li {
-    border-top: 1px solid var(--ink);
-    padding: 18px 0 22px;
+  /* Garis timeline: satu garis tegak, tiap baris punya cabang dan titik. */
+  .garis {
+    position: relative;
+    display: grid;
+    gap: 32px;
+    margin-top: 28px;
+    padding-left: 40px;
   }
-  .kolom li :global(.sticker) {
+  .garis::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--ink);
+  }
+  .baris {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .baris::before {
+    content: "";
+    position: absolute;
+    left: -40px;
+    top: 50%;
+    width: 26px;
+    height: 1px;
+    background: var(--ink);
+  }
+  .baris::after {
+    content: "";
+    position: absolute;
+    left: -16px;
+    top: calc(50% - 3.5px);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  /* Satu baris saja (pendidikan): tanpa garis, seperti di PDF. */
+  .garis:has(> .baris:only-child) {
+    padding-left: 0;
+  }
+  .garis:has(> .baris:only-child)::before,
+  .baris:only-child::before,
+  .baris:only-child::after {
+    display: none;
+  }
+  .baris__logo {
+    flex: none;
+    width: 60px;
+    aspect-ratio: 1;
+    background: var(--paper);
+  }
+  .baris__logo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .baris__teks :global(.baris__logo-lebar) {
+    display: block;
+    width: auto;
+    height: 30px;
+    margin-bottom: 10px;
+  }
+  .baris__teks :global(.sticker) {
     margin-bottom: 10px;
   }
   .baris__judul {

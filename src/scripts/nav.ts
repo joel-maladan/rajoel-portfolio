@@ -21,6 +21,28 @@ function perbarui() {
   const titik = document.elementsFromPoint(window.innerWidth / 2, nav.offsetHeight / 2);
   const section = titik.find((el) => el instanceof HTMLElement && el.dataset.tema && !nav.contains(el)) as HTMLElement | undefined;
   nav.dataset.warna = section?.dataset.tema === "gelap" ? "gelap" : "terang";
+  tandaiAktif(nav);
+}
+
+/** Tandai tautan halaman ini; di Home, about dan kontak ikut menyala saat section-nya dilihat. */
+function tandaiAktif(nav: HTMLElement) {
+  const jalur = location.pathname;
+  let kunci = "";
+  if (jalur.startsWith("/karya")) kunci = "karya";
+  else if (jalur === "/") {
+    kunci = "home";
+    const garis = window.innerHeight * 0.4;
+    for (const id of ["about", "kontak"]) {
+      const r = document.getElementById(id)?.getBoundingClientRect();
+      if (r && r.top <= garis && r.bottom > garis) kunci = id;
+    }
+    // Footer kontak pendek: di dasar halaman garis 40% bisa belum mencapainya.
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) kunci = "kontak";
+  }
+  for (const a of nav.querySelectorAll<HTMLAnchorElement>("[data-tautan]")) {
+    if (a.dataset.tautan !== kunci) a.removeAttribute("aria-current");
+    else a.setAttribute("aria-current", kunci === "home" || kunci === "karya" ? "page" : "location");
+  }
 }
 
 function jadwalkan() {
@@ -36,7 +58,7 @@ function aturMenu(buka: boolean) {
   if (!tombol || !menu) return;
   menu.hidden = !buka;
   tombol.setAttribute("aria-expanded", String(buka));
-  tombol.textContent = buka ? "tutup" : "menu";
+  tombol.setAttribute("aria-label", buka ? "tutup menu" : "buka menu");
   document.body.style.overflow = buka ? "hidden" : "";
   jedaGulir(buka);
 }

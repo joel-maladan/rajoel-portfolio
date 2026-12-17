@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { CustomEase } from "gsap/CustomEase";
 import Lenis from "lenis";
+import { mulaiHero } from "./hero";
 import "lenis/dist/lenis.css";
 import { EVENT_TAB_TERBUKA } from "./tabs";
 
@@ -271,6 +272,7 @@ export function mulaiMotion() {
     intro();
     revealBaris();
     revealGambarDanStiker();
+    mulaiHero();
   });
   melarDanParallax();
   const detail = document.querySelector<HTMLElement>("main [data-detail]");

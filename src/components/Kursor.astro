@@ -1,0 +1,62 @@
+---
+// Highlight kursor: kotak kuning yang mengikuti kursor dengan halus (lihat scripts/kursor.ts).
+// Kursor asli tetap tampil. Tidak dipakai di layar sentuh dan saat animasi dimatikan.
+---
+
+<div class="kursor" aria-hidden="true" data-kursor data-sembunyi="true" transition:persist>
+  <span class="kursor__label">buka</span>
+</div>
+
+<style>
+  .kursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 90;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--yellow);
+    /* Seperti stabilo: warna di bawahnya dikalikan, teks tetap terbaca. */
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    transition:
+      width 0.3s var(--ease-keluar),
+      height 0.3s var(--ease-keluar),
+      opacity 0.2s linear;
+  }
+  :global(html.kursor-aktif) .kursor {
+    display: flex;
+  }
+  :global(html.popup-terbuka) .kursor {
+    visibility: hidden;
+  }
+  .kursor[data-sembunyi="true"] {
+    opacity: 0;
+  }
+  .kursor[data-mode="tautan"] {
+    width: 44px;
+    height: 44px;
+  }
+  .kursor[data-mode="buka"] {
+    width: 68px;
+    height: 32px;
+  }
+  .kursor[data-tekan="true"] {
+    width: 18px;
+    height: 18px;
+  }
+  .kursor__label {
+    display: none;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .kursor[data-mode="buka"] .kursor__label {
+    display: block;
+  }
+</style>

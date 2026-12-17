@@ -50,7 +50,7 @@ Sebuah website portofolio bernama **rajoel** yang menjadi *mirror* PDF: isinya s
 26. Sebagai recruiter, aku ingin link "karya berikutnya" di akhir case study, supaya aku bisa terus menjelajah tanpa kembali ke indeks.
 27. Sebagai recruiter, aku ingin melihat foto dokumentasi kandidat sebagai pembicara dan juara, supaya aku tahu kandidat aktif di luar pekerjaan desain.
 28. Sebagai recruiter, aku ingin setiap foto dokumentasi punya caption (peran — acara — tahun), supaya aku tahu konteks foto tanpa harus menebak.
-29. Sebagai recruiter, aku ingin mengunduh PDF portofolio dari mana saja (nav dan footer), supaya aku bisa menyimpannya ke sistem rekrutmen.
+29. Sebagai recruiter, aku ingin membuka PDF portofolio dari footer, supaya aku bisa menyimpannya ke sistem rekrutmen.
 30. Sebagai recruiter, aku ingin melihat email, Instagram, dan LinkedIn kandidat dengan jelas di footer, supaya aku bisa langsung menghubungi.
 31. Sebagai recruiter, aku ingin mengklik email untuk langsung membuka aplikasi email, supaya menghubungi kandidat hanya butuh satu klik.
 32. Sebagai recruiter, aku ingin nav selalu bisa dijangkau saat aku scroll ke atas, supaya aku bisa pindah ke karya/about/kontak kapan saja.
@@ -120,7 +120,7 @@ Sebuah website portofolio bernama **rajoel** yang menjadi *mirror* PDF: isinya s
 - **PictureSection** — kata raksasa "picture", foto tidak rata dengan lapisan depan/belakang kata, parallax horizontal per foto saat scroll, caption selalu tampil; baris swipe di HP.
 - **Hero** — label wordmark "rajoel", stiker peran, foto cutout warna penuh bertumpuk dengan wordmark, ghost text "portfo", baris sebar.
 - **SpreadLine** — satu baris tiga kata kiri/tengah/kanan; hanya dipakai di hero; tidak pernah membungkus. Section lain memakai label section kecil rata kiri.
-- **Sticker**, **Nav** (sembunyi saat scroll turun, muncul saat naik; warna menyesuaikan latar; overlay menu di HP), **Footer** (kontak + CTA unduh PDF), **DetailKarya** (isi detail yang dipakai popup dan halaman `/karya/[slug]`; prototype Figma berupa tautan tab baru), **ArsipKarya** (grid archive + filter tab map), **PageTransition**.
+- **Sticker**, **Nav** (home · karya · about · kontak; hover menggulung, tautan aktif bersapuan kuning; sembunyi saat scroll turun, muncul saat naik; warna menyesuaikan latar; overlay menu di HP), **Footer** (kontak + CTA unduh PDF), **DetailKarya** (isi detail yang dipakai popup dan halaman `/karya/[slug]`; prototype Figma berupa tautan tab baru), **ArsipKarya** (grid archive + filter tab map), **PageTransition**.
 - **Motion module** terpusat: semua animasi (intro sekali per sesi via session storage, mask reveal per baris, sapuan oranye pada gambar, huruf melar via sumbu `wdth` Archivo, parallax, nav, stiker) didaftarkan lewat satu titik yang memeriksa `prefers-reduced-motion` dan mematikan Lenis/parallax/melar/sapuan bila aktif.
 
 **Tipografi & tema**
@@ -143,7 +143,7 @@ Sebuah website portofolio bernama **rajoel** yang menjadi *mirror* PDF: isinya s
   - **Reduced motion**: dengan emulasi `prefers-reduced-motion: reduce`, konten headline dan gambar langsung terlihat (tidak tertahan mask/sapuan) dan intro tidak menahan Home.
   - **Intro**: muncul pada kunjungan pertama, tidak muncul lagi pada navigasi kembali ke Home dalam sesi yang sama.
   - **Mobile (375px)**: tidak ada overflow horizontal pada dokumen kecuali di dalam baris foto picture; baris sebar tetap satu baris; menu overlay bisa dibuka.
-  - **Nav**: link about/kontak menggulir ke section yang benar; tombol unduh PDF mengarah ke file yang ada.
+  - **Nav**: link about/kontak menggulir ke section yang benar; ada home, tanpa unduh pdf, tautan aktif ditandai; PDF dari footer mengarah ke file yang ada.
 - Validasi data karya **tidak** memakai seam terpisah: skema content collection membuat build gagal bila data salah, dan build yang gagal menggagalkan seluruh tes.
 - Prior art: belum ada (proyek baru, belum ada kode maupun tes). Tes Playwright pertama ini menjadi pola acuan.
 

@@ -100,3 +100,13 @@ test.describe("popup detail karya", () => {
     await expect(page.locator("main [data-arsip-proses]")).toHaveCount(0);
   });
 });
+
+test("tab filter aktif lebih tinggi dan tanpa garis bawah", async ({ page }) => {
+  await page.goto("/karya/#poster");
+  const aktif = page.locator('[data-filter="poster"]');
+  const biasa = page.locator('[data-filter="semua"]');
+  await expect(aktif).toHaveCSS("box-shadow", "none");
+  await expect(biasa).not.toHaveCSS("box-shadow", "none");
+  const [a, b] = await Promise.all([aktif.boundingBox(), biasa.boundingBox()]);
+  expect(a!.height).toBeGreaterThan(b!.height);
+});

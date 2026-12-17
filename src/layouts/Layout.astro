@@ -5,6 +5,7 @@ import { ClientRouter } from "astro:transitions";
 import Nav from "../components/Nav.astro";
 import Intro from "../components/Intro.astro";
 import Tirai from "../components/Tirai.astro";
+import Kursor from "../components/Kursor.astro";
 import { profil } from "../data/profil";
 
 interface Props {
@@ -84,18 +85,21 @@ const gambarOg = new URL(ogImage, Astro.site);
       <button type="button" class="popup__tutup" data-popup-tutup aria-label="Tutup detail karya">×</button>
       <div class="popup__panel" data-popup-isi></div>
     </dialog>
+    <Kursor />
     <script>
       import { mulaiMotion } from "../scripts/motion";
       import { mulaiNav } from "../scripts/nav";
       import { mulaiTabs } from "../scripts/tabs";
       import { mulaiArsip } from "../scripts/arsip";
       import { mulaiPopup } from "../scripts/popup";
+      import { mulaiKursor } from "../scripts/kursor";
 
       document.addEventListener("astro:page-load", () => {
         mulaiNav();
         mulaiTabs();
         mulaiArsip();
         mulaiPopup();
+        mulaiKursor();
         mulaiMotion();
       });
     </script>

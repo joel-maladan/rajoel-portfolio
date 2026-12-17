@@ -102,8 +102,8 @@ Website portofolio Radja Ramadhan (rajoel). Dokumen ini adalah sumber kebenaran 
 /karya/[slug]        Case study
 ```
 
-Nav: `rajoel` (kiri) · `karya` · `about` · `kontak` · `pdf ↓` (kanan).
-`about` dan `kontak` = anchor scroll ke section di Home. `pdf ↓` = unduh portofolio PDF.
+Nav: `rajoel` (kiri) · `home` · `karya` · `about` · `kontak` (kanan).
+`about` dan `kontak` = anchor scroll ke section di Home. PDF portofolio dibuka dari CTA footer, tidak ada di nav.
 
 ### Ritme warna Home
 
@@ -122,11 +122,20 @@ Tirai transisi antar-halaman juga orange.
 
 ## 4. Spesifikasi section
 
+### 4.0 Highlight kursor (semua halaman)
+- Kotak **kuning** 28px yang titik tengahnya mengikuti ujung kursor dengan **halus** (±0,35 dtk, tanpa patah-patah). `mix-blend-mode: multiply` seperti stabilo, jadi teks di bawahnya tetap terbaca. Kursor asli tetap tampil.
+- Di atas tautan/tombol: 44px. Di atas kartu karya (`[data-karya]`): melebar jadi label **buka**. Saat ditekan: mengecil 18px.
+- Tersembunyi saat popup detail terbuka dan saat kursor keluar jendela.
+- Tidak dipakai di layar sentuh (`hover: hover` dan `pointer: fine` saja) dan saat animasi dimatikan.
+
 ### 4.1 Nav
 - Bar tipis tetap di atas, Arial Narrow huruf kecil kecil.
 - Sembunyi saat scroll turun, muncul saat scroll naik.
 - Warna menyesuaikan latar section di bawahnya (ink di orange/paper, paper di ink).
-- HP: `rajoel` + `menu` → overlay orange berisi link besar.
+- Tautan: `home · karya · about · kontak`.
+- **Hover**: teks menggulung ke atas dan salinannya naik dari bawah (0.4s, ease tinta).
+- **Aktif**: sapuan stabilo kuning dari kiri di belakang tautan, teks ink. Halaman `/karya*` → `karya`; di Home → `home`, berganti ke `about`/`kontak` saat section itu melewati garis 40% layar.
+- HP: `rajoel` + `menu` (menggulung jadi `tutup` saat terbuka) → overlay orange berisi link besar bernomor 01–04 yang naik bergantian; tautan aktif ikut bersapuan kuning.
 
 ### 4.2 Hero (orange)
 - **Wordmark `rajoel`** dalam label blok paper, Arial Narrow besar. Huruf `j` boleh menembus batas blok (karakter dari mockup lama).
@@ -135,17 +144,27 @@ Tirai transisi antar-halaman juga orange.
 - **Ghost text `portfo`** dipertahankan di latar — nada oranye sedikit lebih gelap, sangat besar, terpotong tepi layar.
 - **Baris sebar** di bawah (isi: lihat Keputusan terbuka #1).
 - Mockup lama: `Desktop - 1.png`, `Slide 16_9 - 50.png` — jadi titik berangkat, bukan final.
+- **Foto goyang**: stop-motion terus-menerus, 4 pose ±170 ms (≈6 fps), miring maks ±2° dan geser beberapa px, berporos di bawah. Saat di-hover dua kali lebih cepat.
+- **Tanda tangan pixel** (`tanda tangan.aseprite`, 41×25 pixel) dibesarkan selebar layar (terpotong tepi), kotak pixel tetap tajam, warna oranye tua `#e5432a` (setingkat lebih gelap dari `portfo`). Lapisan: portfo → tanda tangan → foto & label. Data pixel dibuat oleh `node scripts/tanda-tangan.mjs` ke `src/data/tanda-tangan.ts`; jalankan ulang setelah mengedit file aseprite.
+- **Loop bersama ±7 detik**: tanda tangan dilukis pixel per pixel mengikuti goresan (2 dtk) sementara `portfo` meluncur masuk dari kanan; diam 3 dtk; tanda tangan dihapus dengan urutan sama sementara `portfo` keluar ke kiri; ulang. Loop berhenti saat hero tidak terlihat.
+- **Huruf melar**: huruf wordmark yang dilewati kursor melebar (×1,35, tetangga ×1,12), huruf lain bergeser dan kotak paper ikut melebar. Hanya di perangkat dengan kursor.
+- **Stiker mengelupas**: saat di-hover stiker designer terangkat dan miring dari sudut kiri bawah dengan bayangan ink keras.
+- **CTA `lihat portofolio`** (ikon mata) di bawah stiker: membuka PDF di tab baru, tombol ink, hover kuning.
+- **Tanda gulir**: `gulir ↓` kecil di tengah bawah, tepat di atas baris sebar; panah memantul patah-patah, memudar setelah halaman digulir 160px.
+- Hemat gerak: semua loop berhenti; tanda tangan tampil utuh, `portfo` diam di posisinya, foto dan panah diam.
 
 ### 4.3 About + sosmed (paper)
 - Label section kecil `about` saja.
-- **Potret** di kiri nama (urutan: foto → nama → bio): kotak 3:4 bersudut tajam, lebar ±160px, stiker kuning **halo!** di sudut kanan atas. Di HP foto di atas nama. Sumber: `src/assets/about/` (sementara memakai foto hero yang dipotong ke wajah).
+- **Potret** di kiri nama (urutan: foto → nama → bio): kotak 3:4 bersudut tajam, lebar ±160px, stiker kuning **halo!** di sudut kanan atas. Di HP foto di atas nama. Sumber: `src/assets/about/potret.webp` (foto di perpustakaan, dipotong 3:4 dari kepala sampai pinggang; asli di `foto-asli/about/`).
 - Nama lengkap **radja daffa ramadhan** sebagai headline dekoratif multi-baris (maks 64px).
 - Paragraf bio (sudah diproofread, lihat §7) menempel 48px di kanan nama, lebar maks 46 karakter.
 - Sosmed: Instagram `@joel.rmdhn`, LinkedIn `Radja Ramadhan`, email `radjaramadhan.jul@gmail.com`. Ikon monokrom ink — **bukan** warna brand (LinkedIn biru dilarang).
 - **Nomor HP tidak ditampilkan** di mana pun di web (meski ada di PDF).
 
 ### 4.4 Prestasi (orange)
-- Tanpa label atau baris sebar di atasnya. Tiga kolom ala PDF: **experience · achievement · education**. Judul kolom dekoratif; nama perusahaan/lomba pakai `.info` (Arial tebal 20px). Baris dipisah garis 1px ink. Di HP kolom bertumpuk.
+- Tanpa label atau baris sebar di atasnya. Tiga kolom ala PDF: **experience · achievement · education**. Judul kolom dekoratif; nama perusahaan/lomba pakai `.info` (Arial tebal 20px). Di HP kolom bertumpuk.
+- **Garis timeline** seperti PDF: satu garis tegak ink di kiri, tiap baris punya cabang dan titik 7px. Kolom yang isinya satu baris (education) tanpa garis.
+- **Logo**: kotak 60px berlatar paper di kiri teks (Ardata, DNCC, Nasareka, Udinus); logo memanjang (IndonesiaNEXT) tinggi 30px di atas judul. Logo dekoratif (`alt=""`) karena nama sudah tertulis. File di `src/assets/logo/`, asli di `foto-asli/logo/`.
 - Peringkat (juara 1 / harapan 2 / runner-up) dalam **stiker kuning**.
 
 | experience | achievement | education |
@@ -176,13 +195,13 @@ Tirai transisi antar-halaman juga orange.
 ### 4.8 Footer kontak (orange)
 - Label section `kontak`. Headline dekoratif "ayo ngobrol" maks 72px.
 - Email `.info` (28–32px) yang bisa diklik di kiri; IG dan LinkedIn di kanan.
-- CTA **lihat pdf portofolio** dengan ikon mata, membuka PDF di tab baru. Unduhan langsung ada di nav.
+- CTA **lihat pdf portofolio** dengan ikon mata, membuka PDF di tab baru. Ini satu-satunya akses PDF di web.
 - Baris kecil: `© 2026 radja ramadhan`.
 
 ### 4.9 Halaman Karya `/karya`
 **Archive ala Behance.**
 - Label section `archive · 4 kategori · 5 karya`, lalu judul `.info` "Semua karya" (maks 48px).
-- **Filter tab map menyamping**: `Semua · UI/UX · Branding · Poster · Social Media`, tiap tombol dengan jumlah karya. Yang aktif berlatar **orange** dan menyatu dengan garis panel di bawahnya. Default "Semua". Hash URL memilih filter (`/karya#poster`); klik filter menulis hash (replaceState, tanpa menambah riwayat).
+- **Filter tab map menyamping**: `Semua · UI/UX · Branding · Poster · Social Media`, tiap tombol dengan jumlah karya. Tab **rapat tanpa celah** (tepi bertumpuk 1px). Hover → latar **orange**. Yang aktif orange, **lebih tinggi** (±8px) dengan teks sedikit lebih besar, dan **tanpa garis bawah** sehingga menyambung ke panel. Default "Semua". Hash URL memilih filter (`/karya#poster`); klik filter menulis hash (replaceState, tanpa menambah riwayat).
 - **Grid** 3 kolom (HP 2): thumbnail 4:3, judul `.info`, kategori/tahun, stiker prestasi. Karya tanpa gambar tetap tampil dengan blok "gambar menyusul".
 - Aksesibilitas: filter = `<button aria-pressed>` dalam `role="group"`.
 
@@ -313,7 +332,7 @@ Wajib:
 - [ ] Detail & gambar Poster PEKSIMIDA.
 - [ ] Karya social media + nama klien/brand.
 - [ ] 6–10 foto dokumentasi + caption (`peran — acara — tahun`). Pastikan orang lain yang wajahnya jelas tidak keberatan.
-- [ ] File PDF portofolio final untuk tombol `pdf ↓` (sudah proofread). **Versi web tanpa nomor HP** — PDF yang sekarang memuat nomor HP, dan file yang bisa diunduh publik sama terbukanya dengan halaman web.
+- [ ] File PDF portofolio final untuk CTA footer (sudah proofread). **Versi web tanpa nomor HP** — PDF yang sekarang memuat nomor HP, dan file yang bisa diunduh publik sama terbukanya dengan halaman web.
 
 ---
 

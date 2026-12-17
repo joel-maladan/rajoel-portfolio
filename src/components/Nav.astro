@@ -1,9 +1,10 @@
 ---
-import { profil } from "../data/profil";
+// Kunci dipakai nav.ts untuk menandai tautan aktif (halaman atau section yang sedang dilihat).
 const tautan = [
-  { href: "/karya/", label: "karya" },
-  { href: "/#about", label: "about" },
-  { href: "/#kontak", label: "kontak" },
+  { kunci: "home", href: "/", label: "home" },
+  { kunci: "karya", href: "/karya/", label: "karya" },
+  { kunci: "about", href: "/#about", label: "about" },
+  { kunci: "kontak", href: "/#kontak", label: "kontak" },
 ];
 ---
 
@@ -11,16 +12,38 @@ const tautan = [
   <a href="/" class="nav__merek display" aria-label="rajoel, ke beranda">rajoel</a>
   <nav aria-label="Utama" class="nav__utama">
     <ul>
-      {tautan.map((t) => <li><a href={t.href}>{t.label}</a></li>)}
-      <li><a href={profil.pdf} download class="nav__pdf">unduh pdf</a></li>
+      {
+        tautan.map((t) => (
+          <li>
+            <a href={t.href} class="nav__tautan" data-tautan={t.kunci}>
+              <span class="gulung">
+                <span data-teks={t.label}>{t.label}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
     </ul>
   </nav>
-  <button class="nav__tombol" type="button" aria-expanded="false" aria-controls="menu-hp" data-menu-tombol>menu</button>
+  <button class="nav__tombol" type="button" aria-label="buka menu" aria-expanded="false" aria-controls="menu-hp" data-menu-tombol>
+    <span class="gulung" aria-hidden="true">
+      <span data-teks="tutup">menu</span>
+    </span>
+  </button>
   <div class="menu-hp" id="menu-hp" data-menu hidden>
     <ul>
-      <li><a href="/" class="display">beranda</a></li>
-      {tautan.map((t) => <li><a href={t.href} class="display">{t.label}</a></li>)}
-      <li><a href={profil.pdf} download class="display">unduh pdf</a></li>
+      {
+        tautan.map((t, i) => (
+          <li style={`--i: ${i}`}>
+            <a href={t.href} data-tautan={t.kunci}>
+              <span class="menu-hp__nomor meta" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span class="display">{t.label}</span>
+            </a>
+          </li>
+        ))
+      }
     </ul>
   </div>
 </header>
@@ -51,24 +74,49 @@ const tautan = [
   .nav a {
     text-decoration: none;
   }
-  .nav a:hover {
-    text-decoration: underline;
-  }
   .nav__merek {
     font-size: 26px;
     line-height: 1;
   }
   .nav__utama ul {
     display: flex;
-    gap: clamp(16px, 2.4vw, 36px);
+    align-items: center;
+    gap: clamp(4px, 1.2vw, 20px);
   }
-  .nav__pdf {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 0.3em 0.55em 0.36em;
+
+  /* Hover: teks menggulung ke atas, salinannya naik dari bawah. */
+  .gulung {
+    display: inline-block;
+    overflow: hidden;
+    height: 1.15em;
+    line-height: 1.15;
+    vertical-align: top;
   }
-  .nav[data-warna="gelap"] .nav__pdf {
-    background: var(--paper);
+  .gulung > span {
+    display: block;
+    transition: transform 0.4s var(--ease-tinta);
+  }
+  .gulung > span::after {
+    content: attr(data-teks) / "";
+    display: block;
+  }
+  .nav__tautan:hover .gulung > span,
+  .nav__tautan:focus-visible .gulung > span,
+  .nav__tombol[aria-expanded="true"] .gulung > span {
+    transform: translateY(-50%);
+  }
+
+  /* Tautan aktif: sapuan stabilo kuning dari kiri, teks tetap ink. */
+  .nav__tautan {
+    display: inline-block;
+    padding: 0.2em 0.45em;
+    background: linear-gradient(var(--yellow), var(--yellow)) no-repeat left / 0% 100%;
+    transition:
+      background-size 0.45s var(--ease-tinta),
+      color 0.25s linear;
+  }
+  .nav__tautan[aria-current] {
+    background-size: 100% 100%;
     color: var(--ink);
   }
   .nav__tombol {
@@ -85,11 +133,37 @@ const tautan = [
   .menu-hp ul {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+  }
+  .menu-hp li {
+    overflow: hidden;
+    border-bottom: 1px solid var(--ink);
+  }
+  .menu-hp a {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 10px 0 6px;
+    animation: menu-naik 0.6s var(--ease-tinta) both;
+    animation-delay: calc(var(--i) * 70ms + 80ms);
   }
   .menu-hp .display {
     font-size: clamp(56px, 17vw, 96px);
     line-height: 0.95;
+    padding-inline: 0.06em 0.12em;
+    background: linear-gradient(var(--yellow), var(--yellow)) no-repeat left / 0% 100%;
+    transition: background-size 0.45s var(--ease-tinta);
+  }
+  .menu-hp a[aria-current] .display,
+  .menu-hp a:active .display {
+    background-size: 100% 100%;
+  }
+  .menu-hp__nomor {
+    min-width: 2ch;
+  }
+  @keyframes menu-naik {
+    from {
+      transform: translateY(105%);
+    }
   }
 
   @media (max-width: 767px) {
@@ -108,8 +182,13 @@ const tautan = [
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .nav {
+    .nav,
+    .nav__tautan,
+    .gulung > span {
       transition: none;
+    }
+    .menu-hp a {
+      animation: none;
     }
   }
 </style>
