@@ -1,5 +1,5 @@
 ---
-title: primalinc branding
+title: PrimaLinc Branding
 category: branding
 featured: false
 order: 2
@@ -22,6 +22,21 @@ gallery:
     lebar: true
   - src: ../../assets/karya/primalinc-branding/sebelum.webp
     alt: Aplikasi PRIMA sebelum desain ulang.
+prosesFoto:
+  - src: ../../assets/karya/primalinc-branding/proses/01.webp
+    alt: Tim PrimaLinc mengerjakan ide dengan laptop di meja bundar saat sesi pengerjaan IndonesiaNEXT.
+  - src: ../../assets/karya/primalinc-branding/proses/02.webp
+    alt: Tim PrimaLinc mempresentasikan solusi akuakultur di panggung IndonesiaNEXT.
+  - src: ../../assets/karya/primalinc-branding/proses/03.webp
+    alt: Tim PrimaLinc memaparkan strategi go-to-market dengan hitung mundur di layar.
+  - src: ../../assets/karya/primalinc-branding/proses/04.webp
+    alt: Anggota tim PrimaLinc menjawab pertanyaan juri di panggung.
+  - src: ../../assets/karya/primalinc-branding/proses/05.webp
+    alt: Tim PrimaLinc tampil di panggung utama IndonesiaNEXT di depan penonton.
+  - src: ../../assets/karya/primalinc-branding/proses/06.webp
+    alt: Tim PrimaLinc berbicara di panggung dengan latar putih.
+  - src: ../../assets/karya/primalinc-branding/proses/07.webp
+    alt: Tim PrimaLinc berfoto di panggung IndonesiaNEXT di depan layar hipster, hustler, dan hacker.
 proses:
   - Riset bidang akuakultur. Saya menyusun color tone dan moodboard visual.
   - Membuat logo beserta variasi negatif, positif, vertikal, dan horizontal. Lalu menyusun supergraphic.

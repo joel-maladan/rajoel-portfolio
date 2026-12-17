@@ -25,6 +25,8 @@ const karya = defineCollection({
         .array(z.object({ src: image(), alt: z.string(), lebar: z.boolean().default(false) }))
         .default([]),
       proses: z.array(z.string()).max(3).default([]),
+      // Foto proses pembuatan (sketsa, sesi kerja, presentasi). Tampil di blok "archive". Tanpa caption.
+      prosesFoto: z.array(z.object({ src: image(), alt: z.string() })).default([]),
       improvement: z.string().optional(),
       catatanAi: z.string().optional(),
       prototype: z.url().optional(),

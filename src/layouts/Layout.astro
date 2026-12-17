@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import "../styles/detail.css";
 import { ClientRouter } from "astro:transitions";
 import Nav from "../components/Nav.astro";
 import Intro from "../components/Intro.astro";
@@ -58,6 +59,16 @@ const gambarOg = new URL(ogImage, Astro.site);
         }, 3000);
       }
     </script>
+    <script is:inline>
+      // Didaftarkan sebelum router Astro (yang juga mendengarkan popstate), supaya back/forward milik popup
+      // ditangani lebih dulu dan halaman tidak dimuat ulang. Logikanya ada di scripts/popup.ts.
+      if (!window.__rajoelPopstateSiap) {
+        window.__rajoelPopstateSiap = true;
+        addEventListener("popstate", function (e) {
+          if (window.__rajoelPopstate && window.__rajoelPopstate(e)) e.stopImmediatePropagation();
+        });
+      }
+    </script>
     <ClientRouter fallback="swap" />
   </head>
   <body>
@@ -69,16 +80,22 @@ const gambarOg = new URL(ogImage, Astro.site);
       <slot />
     </main>
     <slot name="footer" />
+    <dialog class="popup" data-popup aria-labelledby="judul-popup" data-lenis-prevent>
+      <button type="button" class="popup__tutup" data-popup-tutup aria-label="Tutup detail karya">×</button>
+      <div class="popup__panel" data-popup-isi></div>
+    </dialog>
     <script>
       import { mulaiMotion } from "../scripts/motion";
       import { mulaiNav } from "../scripts/nav";
       import { mulaiTabs } from "../scripts/tabs";
-      import { mulaiPrototype } from "../scripts/prototype";
+      import { mulaiArsip } from "../scripts/arsip";
+      import { mulaiPopup } from "../scripts/popup";
 
       document.addEventListener("astro:page-load", () => {
         mulaiNav();
         mulaiTabs();
-        mulaiPrototype();
+        mulaiArsip();
+        mulaiPopup();
         mulaiMotion();
       });
     </script>

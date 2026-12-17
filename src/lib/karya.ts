@@ -11,6 +11,14 @@ export const LABEL_KATEGORI: Record<Kategori, string> = {
   "social-media": "social media",
 };
 
+// Nama tab kategori. Ini teks informasi, jadi kapital di awal (DESIGN.md 2.2).
+export const JUDUL_KATEGORI: Record<Kategori, string> = {
+  "ui-ux": "UI/UX",
+  branding: "Branding",
+  poster: "Poster",
+  "social-media": "Social Media",
+};
+
 export const LABEL_SUMBER: Record<Karya["data"]["source"], string> = {
   lomba: "lomba",
   project: "project",

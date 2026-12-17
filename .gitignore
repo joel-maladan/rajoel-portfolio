@@ -13,3 +13,6 @@ playwright-report/
 /*.JPG
 /*.jpeg
 /*.JPEG
+
+# Foto asli resolusi penuh. Versi webp untuk situs ada di src/assets/karya/*/proses/.
+foto-asli/

@@ -1,5 +1,4 @@
 ---
-import SpreadLine from "./SpreadLine.astro";
 import Sticker from "./Sticker.astro";
 import GambarKarya from "./GambarKarya.astro";
 import { LABEL_KATEGORI, type Karya, nomorUrut } from "../lib/karya";
@@ -8,23 +7,19 @@ interface Props {
   karya: Karya[];
 }
 const { karya } = Astro.props;
-const rasio = ["4 / 3", "3 / 4", "4 / 5"];
 ---
 
 <section class="unggulan" data-tema="paper" aria-labelledby="judul-unggulan">
-  <div class="unggulan__atas">
-    <h2 id="judul-unggulan" class="sr-only">Karya pilihan</h2>
-    <SpreadLine kiri="karya" tengah="pilihan" kanan={nomorUrut(karya.length)} />
-  </div>
+  <h2 id="judul-unggulan" class="unggulan__atas label-section">karya pilihan</h2>
   <ol class="grid unggulan__daftar">
     {
       karya.map((k, i) => (
-        <li class={`unggulan__item unggulan__item--${i + 1}`}>
-          <a href={`/karya/${k.id}/`} class="unggulan__tautan" data-judul-tujuan={k.data.title}>
-            <GambarKarya karya={k} rasio={rasio[i] ?? "4 / 3"} widths={[480, 800, 1200]} sizes="(max-width: 767px) 100vw, 55vw" />
+        <li class="unggulan__item">
+          <a href={`/karya/${k.id}/`} class="unggulan__tautan" data-karya data-judul-tujuan={k.data.title}>
+            <GambarKarya karya={k} widths={[400, 700]} sizes="(max-width: 767px) 120px, 30vw" />
             <div class="unggulan__teks">
               <span class="meta">{nomorUrut(i + 1)}</span>
-              <h3 class="unggulan__judul display">{k.data.title}</h3>
+              <h3 class="unggulan__judul info">{k.data.title}</h3>
               <p class="unggulan__info">
                 <span class="meta">
                   {LABEL_KATEGORI[k.data.category]}, {k.data.year}
@@ -41,14 +36,20 @@ const rasio = ["4 / 3", "3 / 4", "4 / 5"];
 
 <style>
   .unggulan {
-    padding-block: clamp(80px, 10vw, 160px) clamp(56px, 7vw, 120px);
+    padding-block: clamp(80px, 9vw, 140px) clamp(56px, 7vw, 120px);
   }
   .unggulan__atas {
-    padding-inline: var(--margin);
+    margin-inline: var(--margin);
+    font-weight: 400;
   }
+  /* Tiga karya berjajar rata, urut 01 02 03. */
   .unggulan__daftar {
-    margin-top: clamp(48px, 6vw, 96px);
-    row-gap: 72px;
+    margin-top: clamp(32px, 4vw, 56px);
+    row-gap: 40px;
+    align-items: start;
+  }
+  .unggulan__item {
+    grid-column: span 4;
   }
   .unggulan__tautan {
     display: block;
@@ -64,45 +65,52 @@ const rasio = ["4 / 3", "3 / 4", "4 / 5"];
   .unggulan__teks {
     display: grid;
     grid-template-columns: auto 1fr;
-    column-gap: 16px;
+    column-gap: 10px;
     row-gap: 6px;
     align-items: baseline;
-    margin-top: 16px;
+    margin-top: 12px;
   }
   .unggulan__judul {
-    font-size: clamp(40px, 4.6vw, 76px);
+    font-size: clamp(18px, 1.5vw, 22px);
   }
   .unggulan__info {
     grid-column: 2;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 14px;
+    gap: 6px 12px;
   }
-  .unggulan__item--1 {
-    grid-column: 1 / 8;
-  }
-  .unggulan__item--2 {
-    grid-column: 9 / 13;
-    margin-top: 22vw;
-  }
-  .unggulan__item--3 {
-    grid-column: 3 / 7;
-    margin-top: -8vw;
+  .unggulan__info :global(.sticker) {
+    white-space: normal;
   }
 
+  /* HP: satu baris per karya, thumbnail kecil di kiri, teks di kanan. */
   @media (max-width: 767px) {
-    .unggulan__item--1,
-    .unggulan__item--2,
-    .unggulan__item--3 {
+    .unggulan__daftar {
+      row-gap: 0;
+    }
+    .unggulan__item {
       grid-column: 1 / -1;
+      border-top: 1px solid var(--ink);
+      padding-block: 16px;
+    }
+    .unggulan__item:last-child {
+      border-bottom: 1px solid var(--ink);
+    }
+    .unggulan__tautan {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .unggulan__teks {
       margin-top: 0;
     }
-    .unggulan__item--2 {
-      grid-column: 2 / -1;
+    .unggulan__tautan :global(.gambar-karya__menyusul) {
+      padding: 8px;
     }
-    .unggulan__item--3 {
-      grid-column: 1 / 4;
+    .unggulan__tautan :global(.gambar-karya__menyusul .display) {
+      font-size: 20px;
     }
   }
 </style>

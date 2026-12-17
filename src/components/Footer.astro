@@ -1,22 +1,19 @@
 ---
-import SpreadLine from "./SpreadLine.astro";
 import Ikon from "./Ikon.astro";
 import { profil } from "../data/profil";
 const { kontak } = profil;
 ---
 
 <footer id="kontak" class="footer" data-tema="orange" aria-labelledby="judul-kontak">
-  <div class="footer__atas">
-    <SpreadLine kiri="kontak" tengah={profil.kota} kanan={profil.tahun} />
-  </div>
+  <p class="footer__atas label-section">kontak</p>
   <div class="grid footer__isi">
     <h2 id="judul-kontak" class="footer__judul display" data-reveal="baris">ayo ngobrol</h2>
-    <a class="footer__email display" href={`mailto:${kontak.email}`}>{kontak.email}</a>
+    <a class="footer__email info" href={`mailto:${kontak.email}`}>{kontak.email}</a>
     <ul class="footer__sosmed">
       <li><a href={kontak.instagram.url} rel="me noopener" target="_blank"><Ikon nama="instagram" />{kontak.instagram.label}</a></li>
       <li><a href={kontak.linkedin.url} rel="me noopener" target="_blank"><Ikon nama="linkedin" />{kontak.linkedin.label}</a></li>
     </ul>
-    <a class="footer__pdf display" href={profil.pdf} download>unduh pdf portofolio</a>
+    <a class="footer__pdf" href={profil.pdf} target="_blank" rel="noopener"><Ikon nama="mata" />lihat pdf portofolio</a>
   </div>
   <p class="footer__bawah meta">
     <span>&copy; {profil.tahun} {profil.nama.toLowerCase()}</span>
@@ -26,24 +23,23 @@ const { kontak } = profil;
 
 <style>
   .footer {
-    padding-top: clamp(64px, 9vw, 140px);
+    padding-top: clamp(64px, 8vw, 120px);
   }
   .footer__atas {
-    padding-inline: var(--margin);
+    margin-inline: var(--margin);
   }
   .footer__isi {
-    margin-top: clamp(40px, 5vw, 80px);
-    row-gap: 40px;
+    margin-top: clamp(32px, 4vw, 56px);
+    row-gap: 32px;
     align-items: end;
   }
   .footer__judul {
     grid-column: 1 / -1;
-    font-size: clamp(88px, 17vw, 300px);
+    font-size: var(--ukuran-penutup);
   }
   .footer__email {
     grid-column: 1 / 9;
-    font-size: clamp(30px, 4.6vw, 80px);
-    line-height: 1;
+    font-size: clamp(22px, 2.2vw, 32px);
     overflow-wrap: anywhere;
     text-decoration: underline;
     text-decoration-thickness: 2px;
@@ -67,11 +63,15 @@ const { kontak } = profil;
   .footer__pdf {
     grid-column: 1 / -1;
     justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     background: var(--ink);
     color: var(--paper);
-    font-size: clamp(30px, 3.6vw, 56px);
+    font-weight: 700;
+    font-size: 18px;
     line-height: 1;
-    padding: 0.22em 0.4em 0.3em;
+    padding: 14px 20px;
     text-decoration: none;
   }
   .footer__pdf:hover {
@@ -81,7 +81,7 @@ const { kontak } = profil;
   .footer__bawah {
     display: flex;
     justify-content: space-between;
-    margin-top: clamp(64px, 8vw, 120px);
+    margin-top: clamp(56px, 7vw, 100px);
     padding: 16px var(--margin) 20px;
     border-top: 1px solid var(--ink);
   }

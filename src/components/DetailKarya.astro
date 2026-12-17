@@ -1,0 +1,132 @@
+---
+// Detail satu karya. Dipakai di dua tempat dengan isi yang sama:
+// halaman /karya/[slug]/ (dibuka langsung) dan popup (scripts/popup.ts mengambil [data-detail] dari halaman itu).
+// Gayanya ada di styles/detail.css (global), supaya ikut terbawa ke popup di halaman mana pun.
+import { render } from "astro:content";
+import { Image } from "astro:assets";
+import Sticker from "./Sticker.astro";
+import GambarKarya from "./GambarKarya.astro";
+import { LABEL_KATEGORI, LABEL_SUMBER, type Karya, nomorUrut } from "../lib/karya";
+
+interface Props {
+  karya: Karya;
+  berikutnya: Karya;
+}
+const { karya, berikutnya } = Astro.props;
+const d = karya.data;
+const { Content } = await render(karya);
+
+// Posisi foto di blok "archive", dalam persen lebar dan tinggi blok. Dipakai berurutan.
+const posisi = [
+  { kiri: 3, atas: 8, lebar: 30, lapis: "depan", kecepatan: 1.2 },
+  { kiri: 62, atas: 4, lebar: 28, lapis: "belakang", kecepatan: 0.8 },
+  { kiri: 34, atas: 56, lebar: 27, lapis: "depan", kecepatan: 1.4 },
+  { kiri: 70, atas: 60, lebar: 25, lapis: "depan", kecepatan: 1 },
+  { kiri: 8, atas: 64, lebar: 22, lapis: "belakang", kecepatan: 0.7 },
+  { kiri: 38, atas: 2, lebar: 20, lapis: "belakang", kecepatan: 1.1 },
+  { kiri: 80, atas: 32, lebar: 18, lapis: "depan", kecepatan: 1.3 },
+];
+---
+
+<article class="cs" data-detail data-judul={d.title}>
+  <header class="cs-atas">
+    <p class="label-section">{LABEL_KATEGORI[d.category]} · {LABEL_SUMBER[d.source]} · {d.year}</p>
+    <h1 id="judul-detail" class="cs-judul info">{d.title}</h1>
+    <dl class="cs-meta">
+      <div><dt class="meta">peran</dt><dd>{d.role}</dd></div>
+      <div><dt class="meta">durasi</dt><dd>{d.duration}</dd></div>
+      <div><dt class="meta">tahun</dt><dd>{d.year}</dd></div>
+      {d.award && <div><dt class="meta">prestasi</dt><dd><Sticker>{d.award}</Sticker></dd></div>}
+    </dl>
+  </header>
+
+  <figure class="cs-cover">
+    <GambarKarya karya={karya} rasio="16 / 9" widths={[800, 1400]} sizes="(max-width: 767px) 100vw, 1100px" muat="eager" />
+  </figure>
+
+  <section class="cs-blok cs-ide" aria-label="Ide">
+    <h2 class="cs-label display">ideas?</h2>
+    <div class="prosa"><Content /></div>
+  </section>
+
+  {
+    d.proses.length > 0 && (
+      <section class="cs-blok cs-proses" aria-label="Proses desain">
+        <h2 class="cs-label display">proses desain</h2>
+        <ol class="cs-proses__daftar">
+          {d.proses.map((langkah, i) => (
+            <li>
+              <span class="cs-proses__nomor display">{nomorUrut(i + 1)}</span>
+              <p>{langkah}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
+  {
+    d.prosesFoto.length > 0 && (
+      <section class="arsip-proses" data-arsip-proses aria-label="Foto proses pembuatan">
+        <p class="arsip-proses__kata" data-arsip-kata aria-hidden="true">archive</p>
+        <ul class="arsip-proses__foto">
+          {d.prosesFoto.map((f, i) => {
+            const p = posisi[i % posisi.length];
+            return (
+              <li
+                class="arsip-proses__item"
+                data-lapis={p.lapis}
+                data-kecepatan={p.kecepatan}
+                style={`--kiri: ${p.kiri}%; --atas: ${p.atas}%; --lebar: ${p.lebar}%;`}
+              >
+                <Image src={f.src} alt={f.alt} widths={[400, 700]} sizes="(max-width: 767px) 78vw, 320px" />
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    d.gallery.length > 0 && (
+      <section class="cs-galeri" aria-label="Galeri hasil">
+        {d.gallery.map((g) => (
+          <figure>
+            <Image src={g.src} alt={g.alt} widths={[800, 1400]} sizes="(max-width: 767px) 100vw, 1100px" />
+          </figure>
+        ))}
+      </section>
+    )
+  }
+
+  {
+    (d.improvement || d.catatanAi || d.prototype) && (
+      <section class="cs-catatan" aria-label="Catatan">
+        {d.improvement && (
+          <div>
+            <h2 class="meta">improvement</h2>
+            <p>{d.improvement}</p>
+          </div>
+        )}
+        {d.catatanAi && (
+          <div>
+            <h2 class="meta">catatan ai</h2>
+            <p>{d.catatanAi}</p>
+          </div>
+        )}
+        {d.prototype && (
+          <div>
+            <h2 class="meta">prototype</h2>
+            <a class="cs-prototype" href={d.prototype} target="_blank" rel="noopener">coba prototype di Figma ↗</a>
+          </div>
+        )}
+      </section>
+    )
+  }
+
+  <a class="cs-berikutnya" href={`/karya/${berikutnya.id}/`} data-karya data-judul-tujuan={berikutnya.data.title}>
+    <span class="meta">karya berikutnya</span>
+    <span class="cs-berikutnya__judul info">{berikutnya.data.title} →</span>
+  </a>
+</article>

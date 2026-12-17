@@ -1,5 +1,4 @@
 ---
-import SpreadLine from "./SpreadLine.astro";
 import Sticker from "./Sticker.astro";
 import { pengalaman, pencapaian, pendidikan, type Baris } from "../data/prestasi";
 
@@ -11,10 +10,7 @@ const kolom: { judul: string; baris: Baris[] }[] = [
 ---
 
 <section class="prestasi" data-tema="orange" aria-labelledby="judul-prestasi">
-  <div class="prestasi__atas">
-    <h2 id="judul-prestasi" class="sr-only">Pengalaman, prestasi, dan pendidikan</h2>
-    <SpreadLine kiri="jejak" tengah="2023" kanan="2026" />
-  </div>
+  <h2 id="judul-prestasi" class="sr-only">Pengalaman, prestasi, dan pendidikan</h2>
   <div class="grid prestasi__kolom">
     {
       kolom.map((k) => (
@@ -24,7 +20,7 @@ const kolom: { judul: string; baris: Baris[] }[] = [
             {k.baris.map((b) => (
               <li>
                 {b.peringkat && <Sticker>{b.peringkat}</Sticker>}
-                <p class="baris__judul display">{b.judul}</p>
+                <p class="baris__judul info">{b.judul}</p>
                 <p class="baris__peran">{b.peran}</p>
                 <p class="meta">{b.waktu}</p>
               </li>
@@ -38,20 +34,16 @@ const kolom: { judul: string; baris: Baris[] }[] = [
 
 <style>
   .prestasi {
-    padding-block: clamp(64px, 9vw, 140px);
-  }
-  .prestasi__atas {
-    padding-inline: var(--margin);
+    padding-block: clamp(64px, 8vw, 120px);
   }
   .prestasi__kolom {
-    margin-top: clamp(40px, 5vw, 80px);
     row-gap: 56px;
   }
   .kolom {
     grid-column: span 4;
   }
   .kolom__judul {
-    font-size: clamp(44px, 5.2vw, 84px);
+    font-size: var(--ukuran-dekor);
     padding-bottom: 0.18em;
   }
   .kolom li {
@@ -59,14 +51,13 @@ const kolom: { judul: string; baris: Baris[] }[] = [
     padding: 18px 0 22px;
   }
   .kolom li :global(.sticker) {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .baris__judul {
-    font-size: clamp(26px, 2.4vw, 36px);
-    line-height: 0.95;
+    font-size: 20px;
   }
   .baris__peran {
-    margin-top: 8px;
+    margin-top: 4px;
     font-size: 16px;
   }
   .kolom .meta {

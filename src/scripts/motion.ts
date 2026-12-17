@@ -17,6 +17,7 @@ let lenis: Lenis | null = null;
 let routerSiap = false;
 let ctx: gsap.Context | null = null;
 let mm: gsap.MatchMedia | null = null;
+let hentikanDetailHalaman: (() => void) | null = null;
 const splits: SplitText[] = [];
 
 const kurangGerak = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -30,6 +31,8 @@ function bersihkan() {
   ctx = null;
   mm?.revert();
   mm = null;
+  hentikanDetailHalaman?.();
+  hentikanDetailHalaman = null;
   for (const s of splits.splice(0)) s.revert();
 }
 
@@ -129,6 +132,28 @@ function melarDanParallax() {
       { fontStretch: "100%", ease: "none", scrollTrigger: { trigger: kata, start: "top bottom", end: "bottom 40%", scrub: true } },
     );
   });
+}
+
+/**
+ * Blok "archive" di detail karya: kata melebar dan foto proses bergeser saat digulir, seperti section picture.
+ * `scroller` diisi dialog popup; tanpa itu yang dipakai halaman. Mengembalikan fungsi pembersih.
+ */
+export function aktifkanDetail(akar: HTMLElement, scroller?: Element): () => void {
+  const blok = akar.querySelector<HTMLElement>("[data-arsip-proses]");
+  if (!blok || kurangGerak()) return () => {};
+  const m = gsap.matchMedia();
+  m.add("(min-width: 768px)", () => {
+    const pemicu: ScrollTrigger.Vars = { trigger: blok, start: "top bottom", end: "bottom top", scrub: true };
+    if (scroller) pemicu.scroller = scroller;
+    const kata = blok.querySelector("[data-arsip-kata]");
+    if (kata) gsap.fromTo(kata, { fontStretch: "70%" }, { fontStretch: "122%", ease: "none", scrollTrigger: pemicu });
+    for (const foto of blok.querySelectorAll<HTMLElement>(".arsip-proses__item")) {
+      const k = Number(foto.dataset.kecepatan ?? 1);
+      gsap.fromTo(foto, { xPercent: k * 25 }, { xPercent: -k * 25, ease: "none", scrollTrigger: pemicu });
+    }
+  });
+  ScrollTrigger.refresh();
+  return () => m.revert();
 }
 
 function intro() {
@@ -248,6 +273,8 @@ export function mulaiMotion() {
     revealGambarDanStiker();
   });
   melarDanParallax();
+  const detail = document.querySelector<HTMLElement>("main [data-detail]");
+  if (detail) hentikanDetailHalaman = aktifkanDetail(detail);
   bukaTirai();
   // Tab yang sudah terbuka sebelum motion siap (misalnya /karya/#poster dibuka langsung).
   for (const tab of document.querySelectorAll<HTMLElement>('[data-tabs] [data-terbuka="true"]')) animasiIsiTab(tab);

@@ -18,12 +18,12 @@ const NOMOR_HP = /(\+62|\b0)8\d{1,2}[\s.-]?\d{3,4}[\s.-]?\d{3,5}/;
 
 const halaman: [string, string][] = [
   ["/", "rajoel"],
-  ["/karya/", "semua karya"],
-  ["/karya/primalinc-app/", "primalinc app"],
-  ["/karya/primalinc-branding/", "primalinc branding"],
-  ["/karya/poster-peksiminas/", "poster peksiminas"],
-  ["/karya/poster-peksimida/", "poster peksimida"],
-  ["/karya/social-media/", "social media"],
+  ["/karya/", "Semua karya"],
+  ["/karya/primalinc-app/", "PrimaLinc App"],
+  ["/karya/primalinc-branding/", "PrimaLinc Branding"],
+  ["/karya/poster-peksiminas/", "Poster Peksiminas"],
+  ["/karya/poster-peksimida/", "Poster Peksimida"],
+  ["/karya/social-media/", "Social Media"],
 ];
 
 for (const [path, judul] of halaman) {

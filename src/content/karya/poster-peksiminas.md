@@ -1,5 +1,5 @@
 ---
-title: poster peksiminas
+title: Poster Peksiminas
 category: poster
 featured: true
 order: 3
@@ -12,6 +12,13 @@ summary: Poster sosial bertema tradisi lintas zaman. Saya mengerjakannya di loka
 cover: ../../assets/karya/poster-peksiminas/poster.webp
 coverAlt: Poster Lestarikan Tradisi Menembus Zaman Teknologi. Anak-anak memakai topeng Can Macan Kadduk dari barang bekas.
 coverLatar: paper
+prosesFoto:
+  - src: ../../assets/karya/poster-peksiminas/proses/01.webp
+    alt: Menggambar poster dengan laptop dan pen tablet saat lomba Peksiminas.
+  - src: ../../assets/karya/poster-peksiminas/proses/02.webp
+    alt: Fokus mengerjakan ilustrasi poster di meja lomba Peksiminas.
+  - src: ../../assets/karya/poster-peksiminas/proses/03.webp
+    alt: Berfoto di depan layar Tangkai Desain Poster Peksiminas.
 proses:
   - Breakdown what to say. Pesannya, kolaborasi teknologi dan generasi menjaga tradisi tetap ada dan lestari.
   - Sketsa, lalu digital art sampai finishing.

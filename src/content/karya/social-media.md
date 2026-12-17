@@ -1,5 +1,5 @@
 ---
-title: social media
+title: Social Media
 category: social-media
 featured: false
 order: 5

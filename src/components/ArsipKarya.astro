@@ -1,0 +1,134 @@
+---
+// Archive karya ala Behance: filter berbentuk tab map yang berjajar mendatar, lalu grid thumbnail.
+// Tanpa JavaScript semua karya tetap tampil. scripts/arsip.ts menangani filter dan hash URL (#poster dan seterusnya).
+import Sticker from "./Sticker.astro";
+import GambarKarya from "./GambarKarya.astro";
+import { kelompokPerKategori, JUDUL_KATEGORI, LABEL_KATEGORI, type Karya } from "../lib/karya";
+
+interface Props {
+  karya: Karya[];
+}
+const { karya } = Astro.props;
+const filter = [
+  { kunci: "semua", label: "Semua", jumlah: karya.length },
+  ...kelompokPerKategori(karya).map((g) => ({ kunci: g.kategori, label: JUDUL_KATEGORI[g.kategori], jumlah: g.karya.length })),
+];
+---
+
+<div class="arsip" data-arsip>
+  <div class="arsip__filter" role="group" aria-label="Filter kategori karya">
+    {
+      filter.map((f, i) => (
+        <button type="button" class="map" data-filter={f.kunci} aria-pressed={i === 0 ? "true" : "false"}>
+          <span>{f.label}</span>
+          <span class="meta">{f.jumlah}</span>
+        </button>
+      ))
+    }
+  </div>
+  <div class="arsip__panel">
+    <ul class="arsip__grid">
+      {
+        karya.map((k) => (
+          <li data-kategori={k.data.category}>
+            <a href={`/karya/${k.id}/`} class="arsip__kartu" data-karya data-judul-tujuan={k.data.title}>
+              <GambarKarya karya={k} widths={[400, 700]} sizes="(max-width: 767px) 50vw, 30vw" />
+              <h2 class="arsip__judul info">{k.data.title}</h2>
+              <p class="meta">
+                {LABEL_KATEGORI[k.data.category]}, {k.data.year}
+              </p>
+              {k.data.award && <Sticker class="arsip__stiker">{k.data.award}</Sticker>}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="arsip__kosong" data-arsip-kosong hidden>Belum ada karya di kategori ini.</p>
+  </div>
+</div>
+
+<style>
+  .arsip__filter {
+    display: flex;
+    gap: 4px;
+    padding-inline: var(--margin);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  /* Tab map: bersudut tajam, tanpa garis bawah. Yang aktif berwarna oranye dan menyatu dengan garis panel. */
+  .map {
+    flex: none;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: -1px;
+    padding: 10px 16px 9px;
+    border: 1px solid var(--ink);
+    border-bottom: 0;
+    background: var(--paper);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  .map:hover {
+    background: var(--yellow);
+  }
+  .map[aria-pressed="true"] {
+    background: var(--orange);
+    padding-bottom: 10px;
+  }
+  .arsip__panel {
+    border-top: 1px solid var(--ink);
+    padding: clamp(24px, 3vw, 40px) var(--margin) 0;
+  }
+  .arsip__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px var(--gutter);
+  }
+  .arsip__grid li[hidden] {
+    display: none;
+  }
+  .arsip__kartu {
+    display: block;
+    text-decoration: none;
+  }
+  .arsip__kartu:hover :global(img) {
+    transform: scale(1.03);
+  }
+  .arsip__kartu:hover .arsip__judul {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  .arsip__judul {
+    margin-top: 12px;
+    font-size: clamp(18px, 1.5vw, 22px);
+  }
+  .arsip__kartu .meta {
+    margin-top: 4px;
+  }
+  .arsip__kartu :global(.arsip__stiker) {
+    margin-top: 8px;
+    white-space: normal;
+  }
+  .arsip__kartu :global(.gambar-karya__menyusul .display) {
+    font-size: clamp(20px, 3vw, 44px);
+  }
+  .arsip__kosong {
+    padding-block: 24px;
+  }
+
+  @media (max-width: 767px) {
+    .arsip__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 12px;
+    }
+    .map {
+      padding: 8px 12px 7px;
+      font-size: 15px;
+    }
+    .arsip__kartu :global(.gambar-karya__menyusul) {
+      padding: 8px;
+    }
+  }
+</style>

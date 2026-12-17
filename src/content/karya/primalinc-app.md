@@ -1,5 +1,5 @@
 ---
-title: primalinc app
+title: PrimaLinc App
 category: ui-ux
 featured: true
 order: 1
@@ -18,6 +18,21 @@ gallery:
     lebar: true
   - src: ../../assets/karya/primalinc-app/banner.webp
     alt: Banner PrimaLinc dengan tagline dari intuisi menjadi presisi.
+prosesFoto:
+  - src: ../../assets/karya/primalinc-app/proses/01.webp
+    alt: Tim PrimaLinc mengerjakan ide dengan laptop di meja bundar saat sesi pengerjaan IndonesiaNEXT.
+  - src: ../../assets/karya/primalinc-app/proses/02.webp
+    alt: Tim PrimaLinc mempresentasikan solusi akuakultur di panggung IndonesiaNEXT.
+  - src: ../../assets/karya/primalinc-app/proses/03.webp
+    alt: Tim PrimaLinc memaparkan strategi go-to-market dengan hitung mundur di layar.
+  - src: ../../assets/karya/primalinc-app/proses/04.webp
+    alt: Anggota tim PrimaLinc menjawab pertanyaan juri di panggung.
+  - src: ../../assets/karya/primalinc-app/proses/05.webp
+    alt: Tim PrimaLinc tampil di panggung utama IndonesiaNEXT di depan penonton.
+  - src: ../../assets/karya/primalinc-app/proses/06.webp
+    alt: Tim PrimaLinc berbicara di panggung dengan latar putih.
+  - src: ../../assets/karya/primalinc-app/proses/07.webp
+    alt: Tim PrimaLinc berfoto di panggung IndonesiaNEXT di depan layar hipster, hustler, dan hacker.
 proses:
   - Riset pengguna dan pain point. Saya memakai alur aplikasi Bibit, Stockbit, dan ShrimpL sebagai referensi visual.
   - Brainstorming layout dengan Google Stitch dan Figma Make, lalu eksekusi desain di Figma.

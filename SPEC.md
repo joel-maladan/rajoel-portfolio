@@ -119,8 +119,8 @@ Sebuah website portofolio bernama **rajoel** yang menjadi *mirror* PDF: isinya s
 - **AchievementTable** — tiga kolom experience/achievement/education; peringkat sebagai stiker; bertumpuk di HP.
 - **PictureSection** — kata raksasa "picture", foto tidak rata dengan lapisan depan/belakang kata, parallax horizontal per foto saat scroll, caption selalu tampil; baris swipe di HP.
 - **Hero** — label wordmark "rajoel", stiker peran, foto cutout warna penuh bertumpuk dengan wordmark, ghost text "portfo", baris sebar.
-- **SpreadLine** — satu baris tiga kata kiri/tengah/kanan; dipakai di hero dan semua judul section; tidak pernah membungkus.
-- **Sticker**, **Nav** (sembunyi saat scroll turun, muncul saat naik; warna menyesuaikan latar; overlay menu di HP), **Footer** (kontak + CTA unduh PDF), **PrototypeFrame** (iframe Figma dalam bingkai HP, dimuat hanya setelah klik; di HP berupa link tab baru), **PageTransition**.
+- **SpreadLine** — satu baris tiga kata kiri/tengah/kanan; hanya dipakai di hero; tidak pernah membungkus. Section lain memakai label section kecil rata kiri.
+- **Sticker**, **Nav** (sembunyi saat scroll turun, muncul saat naik; warna menyesuaikan latar; overlay menu di HP), **Footer** (kontak + CTA unduh PDF), **DetailKarya** (isi detail yang dipakai popup dan halaman `/karya/[slug]`; prototype Figma berupa tautan tab baru), **ArsipKarya** (grid archive + filter tab map), **PageTransition**.
 - **Motion module** terpusat: semua animasi (intro sekali per sesi via session storage, mask reveal per baris, sapuan oranye pada gambar, huruf melar via sumbu `wdth` Archivo, parallax, nav, stiker) didaftarkan lewat satu titik yang memeriksa `prefers-reduced-motion` dan mematikan Lenis/parallax/melar/sapuan bila aktif.
 
 **Tipografi & tema**
@@ -139,7 +139,7 @@ Sebuah website portofolio bernama **rajoel** yang menjadi *mirror* PDF: isinya s
 - Cakupan:
   - **Render & konten**: Home, /karya, dan setiap /karya/[slug] merespons sukses dan menampilkan judul yang benar; 3 karya unggulan tampil di Home dan **tidak** muncul lagi di tab kategori Home; tidak ada nomor HP di HTML halaman mana pun.
   - **CategoryTabs**: di Home semua tab tertutup saat dimuat; di /karya tab pertama terbuka; membuka satu tab menutup tab lain; `aria-expanded` sesuai; bisa dibuka dengan keyboard (Tab + Enter/Space); `/karya#ui-ux` membuka tab ui/ux; link "lihat semua" dari Home mendarat di tab yang benar.
-  - **PrototypeFrame**: iframe Figma tidak ada di DOM sebelum tombol diklik, ada setelahnya (desktop); di viewport HP berupa link yang membuka tab baru.
+  - **Popup detail**: klik karya membuka popup dan mengganti URL; Esc, tombol tutup dan back menutupnya; forward membukanya lagi.
   - **Reduced motion**: dengan emulasi `prefers-reduced-motion: reduce`, konten headline dan gambar langsung terlihat (tidak tertahan mask/sapuan) dan intro tidak menahan Home.
   - **Intro**: muncul pada kunjungan pertama, tidak muncul lagi pada navigasi kembali ke Home dalam sesi yang sama.
   - **Mobile (375px)**: tidak ada overflow horizontal pada dokumen kecuali di dalam baris foto picture; baris sebar tetap satu baris; menu overlay bisa dibuka.

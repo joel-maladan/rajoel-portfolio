@@ -1,7 +1,7 @@
 ---
 import Sticker from "./Sticker.astro";
 import GambarKarya from "./GambarKarya.astro";
-import { kelompokPerKategori, LABEL_KATEGORI, LABEL_SUMBER, type Karya } from "../lib/karya";
+import { kelompokPerKategori, JUDUL_KATEGORI, LABEL_KATEGORI, LABEL_SUMBER, type Karya } from "../lib/karya";
 
 // Tab map bertumpuk per kategori.
 // mode "preview": semua tertutup saat dimuat, karya unggulan tidak diulang, ada tautan "lihat semua".
@@ -37,7 +37,7 @@ const awalan = mode === "preview" ? "pratinjau-" : "";
               <span>{g.nomor}</span>
               <span>{g.total} karya</span>
             </span>
-            <span class="tab__nama display">{g.label}</span>
+            <span class="tab__nama">{JUDUL_KATEGORI[g.kategori]}</span>
           </button>
         </h3>
         <div class="tab__panel" id={`${awalan}panel-${g.kategori}`} role="region" aria-labelledby={`${awalan}tombol-${g.kategori}`} inert={!g.terbuka}>
@@ -46,16 +46,19 @@ const awalan = mode === "preview" ? "pratinjau-" : "";
               <ul class="tab__daftar">
                 {g.tampil.map((k) => (
                   <li>
-                    <a href={`/karya/${k.id}/`} class="kartu" data-judul-tujuan={k.data.title}>
-                      <GambarKarya karya={k} widths={[400, 700]} sizes="(max-width: 767px) 100vw, 30vw" />
-                      <h4 class="kartu__judul display">{k.data.title}</h4>
-                      <p class="meta">
-                        {LABEL_KATEGORI[k.data.category]}, {k.data.year}
-                      </p>
-                      <p class="kartu__stiker">
-                        {k.data.award && <Sticker>{k.data.award}</Sticker>}
-                        {k.data.source === "tugas-kuliah" && <Sticker>{LABEL_SUMBER["tugas-kuliah"]}</Sticker>}
-                      </p>
+                    <a href={`/karya/${k.id}/`} class="kartu" data-karya data-judul-tujuan={k.data.title}>
+                      <GambarKarya karya={k} class="kartu__gambar" widths={[240, 400]} sizes="(max-width: 767px) 96px, 140px" />
+                      <div class="kartu__teks">
+                        <h4 class="kartu__judul info">{k.data.title}</h4>
+                        <p class="meta">
+                          {LABEL_KATEGORI[k.data.category]}, {k.data.year}
+                        </p>
+                        <p class="kartu__stiker">
+                          {k.data.award && <Sticker>{k.data.award}</Sticker>}
+                          {k.data.source === "tugas-kuliah" && <Sticker>{LABEL_SUMBER["tugas-kuliah"]}</Sticker>}
+                        </p>
+                      </div>
+                      <span class="kartu__panah" aria-hidden="true">→</span>
                     </a>
                   </li>
                 ))}
@@ -64,7 +67,7 @@ const awalan = mode === "preview" ? "pratinjau-" : "";
               <p class="tab__kosong">Karya {g.label} pilihan sudah tampil di atas.</p>
             )}
             {mode === "preview" && (
-              <a class="tab__semua display" href={`/karya/#${g.kategori}`}>
+              <a class="tab__semua" href={`/karya/#${g.kategori}`}>
                 lihat semua {g.label}
               </a>
             )}
@@ -114,14 +117,18 @@ const awalan = mode === "preview" ? "pratinjau-" : "";
   .tab[data-terbuka="true"] .tab__telinga {
     background-color: var(--orange);
   }
+  /* Nama tab: Arial, badan huruf utuh, hanya ekor huruf (p, g, y) yang terpotong oleh tab berikutnya. */
   .tab__nama {
     display: block;
-    font-size: clamp(76px, 13.5vw, 230px);
-    height: 0.66em;
-    padding-top: 0.04em;
+    overflow: hidden;
+    font-size: var(--ukuran-tab);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    height: 0.92em;
+    padding-top: 0.06em;
   }
   .tab[data-terbuka="true"] .tab__nama {
-    height: 0.9em;
+    height: 1.2em;
   }
   .tab__tombol:hover .tab__nama {
     text-decoration: underline;
@@ -144,31 +151,60 @@ const awalan = mode === "preview" ? "pratinjau-" : "";
   .tab[data-terbuka="true"] .tab__isi {
     padding-bottom: clamp(32px, 4vw, 64px);
   }
+  /* Isi tab: daftar karya, satu baris per karya dengan thumbnail kecil. Klik membuka case study. */
   .tab__daftar {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--gutter);
-    padding-top: 12px;
+    max-width: 880px;
+    padding-top: 8px;
+  }
+  .tab__daftar li {
+    border-top: 1px solid var(--ink);
+  }
+  .tab__daftar li:last-child {
+    border-bottom: 1px solid var(--ink);
   }
   .kartu {
-    display: block;
+    display: grid;
+    grid-template-columns: 140px 1fr auto;
+    gap: 20px;
+    align-items: center;
+    padding-block: 14px;
     text-decoration: none;
   }
-  .kartu:hover :global(img) {
-    transform: scale(1.03);
+  .kartu:hover {
+    background: var(--yellow);
+  }
+  /* Penanda "gambar menyusul" ikut mengecil di thumbnail. */
+  .kartu :global(.gambar-karya__menyusul) {
+    padding: 8px;
+  }
+  .kartu :global(.gambar-karya__menyusul .display) {
+    font-size: 18px;
   }
   .kartu__judul {
-    margin-top: 14px;
-    font-size: clamp(30px, 2.8vw, 44px);
+    font-size: clamp(18px, 1.5vw, 22px);
   }
   .kartu .meta {
-    margin-top: 6px;
+    margin-top: 4px;
   }
   .kartu__stiker {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-top: 10px;
+    margin-top: 8px;
+  }
+  .kartu__stiker :global(.sticker) {
+    white-space: normal;
+  }
+  .kartu__stiker:empty {
+    display: none;
+  }
+  .kartu__panah {
+    font-size: 24px;
+    padding-right: 8px;
+    transition: transform 0.3s var(--ease-keluar);
+  }
+  .kartu:hover .kartu__panah {
+    transform: translateX(6px);
   }
   .tab__kosong {
     padding-top: 12px;
@@ -177,7 +213,8 @@ const awalan = mode === "preview" ? "pratinjau-" : "";
   .tab__semua {
     display: inline-block;
     margin-top: 28px;
-    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 700;
+    font-size: 18px;
     text-decoration: underline;
     text-decoration-thickness: 2px;
   }
@@ -194,11 +231,14 @@ const awalan = mode === "preview" ? "pratinjau-" : "";
   }
 
   @media (max-width: 767px) {
-    .tab__daftar {
-      grid-template-columns: 1fr;
+    .kartu {
+      grid-template-columns: 96px 1fr auto;
+      gap: 14px;
     }
+    /* Di HP telinga ditaruh di sisi kanan supaya tidak menutupi nama tab di atasnya. */
     .tab__telinga {
-      left: calc(var(--margin) + var(--i) * 18%);
+      left: auto;
+      right: calc(var(--margin) + (3 - var(--i)) * 14%);
       gap: 10px;
       padding: 0 8px;
     }

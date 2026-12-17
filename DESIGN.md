@@ -49,7 +49,8 @@ Website portofolio Radja Ramadhan (rajoel). Dokumen ini adalah sumber kebenaran 
 
 | Peran | Font | Aturan |
 |---|---|---|
-| Headline / display | **Arial Narrow**, fallback **Archivo Narrow** (self-host woff2, dikalibrasi `size-adjust` agar lebarnya setara) | **huruf kecil semua**, `letter-spacing: -0.08em` **rata di semua ukuran**, `line-height: 0.88` |
+| Dekoratif (`.display`) | **Arial Narrow**, fallback **Archivo Narrow** (self-host woff2, dikalibrasi `size-adjust` agar lebarnya setara) | **huruf kecil semua**, `letter-spacing: -0.08em`, `line-height: 0.88`. Hanya untuk kata yang tidak perlu dibaca teliti: hero "rajoel", nama di About, "ayo ngobrol", judul kolom jejak, label case study ("ideas?", "proses desain"), nomor proses |
+| Info (`.info`) | **Arial** tebal | **kapital di awal** ("PrimaLinc App", "PT Ardata Digital Asia"), tracking normal (-0.01em), `line-height: 1.2`. Untuk semua teks yang berisi informasi: judul karya, nama perusahaan/lomba, nama tab, email, judul halaman dan case study |
 | Momen "melar" | **Archivo** variable (sumbu `wdth` 62–125, self-host) | hanya untuk headline yang dianimasikan melebar/menyempit |
 | Body | **Arial** regular, fallback Helvetica, sans-serif | 16–18px, `line-height: 1.5`, maks ~65 karakter per baris |
 | Label / meta | Arial Narrow | huruf kecil, 12–14px, `letter-spacing: 0` |
@@ -61,13 +62,26 @@ Website portofolio Radja Ramadhan (rajoel). Dokumen ini adalah sumber kebenaran 
 --font-body:    Arial, Helvetica, sans-serif;
 ```
 
-- Teks headline **ditulis** huruf kecil di konten (bukan `text-transform`), supaya screen reader dan copy-paste konsisten.
-- Skala display: `clamp(64px, 14vw, 240px)`. Heading section: `clamp(48px, 8vw, 128px)`. Karena tracking rata -0.08em, uji heading terkecil (≤32px) — kalau huruf menempel, pakai ukuran lebih besar, jangan ubah tracking.
+- Huruf kecil atau kapital **ditulis** langsung di konten (bukan `text-transform`), supaya screen reader dan copy-paste konsisten.
+- **Skala ukuran** (token di `global.css`). Hanya **satu kata raksasa per layar**, yaitu hero. Lonjakan dari body ke headline yang terlalu jauh membuat mata capek.
+
+| Token | Nilai | Dipakai untuk |
+|---|---|---|
+| `--ukuran-hero` | `clamp(96px, 14vw, 200px)` | wordmark hero "rajoel" |
+| `--ukuran-tab` | `clamp(48px, 5.6vw, 80px)` | nama tab kategori (Arial) |
+| `--ukuran-penutup` | `clamp(40px, 5vw, 72px)` | "ayo ngobrol" |
+| `--ukuran-dekor` | `clamp(40px, 4.4vw, 64px)` | headline dekoratif lain |
+| `--ukuran-judul` | `clamp(30px, 3.4vw, 48px)` | judul halaman dan case study (Arial) |
+| `--ukuran-info` | `clamp(20px, 1.8vw, 26px)` | judul karya di daftar (Arial) |
+
+- Jangan menambah headline di atas 80px selain hero.
 
 ### 2.3 Grid & bentuk
 
-- **12 kolom** desktop (margin 48px, gutter 24px), **4 kolom** HP (margin 20px, gutter 16px).
-- Gaya **Swiss**: headline besar di kiri dipecah beberapa baris; teks kecil "menggantung" tepat di garis kolom kanan (lihat referensi "we're not new here").
+- **12 kolom** desktop, **4 kolom** HP. Gutter 16–24px.
+- **Margin samping** `clamp(24px, 5.5vw, 88px)`: sekitar 24px di HP, sekitar 80px di laptop 1440px. Di layar lebih lebar dari 1440px, konten berhenti di 1440px dan ditaruh di tengah. Latar warna section tetap penuh selebar layar.
+- Gaya **Swiss**: headline di kiri dipecah beberapa baris. Teks pendamping **menempel** ke headline (contoh About: jarak 48px setelah nama, lebar maks 46 karakter), bukan menggantung jauh di kolom kanan. Pengecualian: Footer tetap dua sisi (email di kiri, sosmed di kanan).
+- Gambar karya di daftar tetap kecil: maks sepertiga lebar konten di karya pilihan, thumbnail 140px (HP 96px) di isi tab. Tidak ada gambar besar yang memaksa scroll panjang.
 - **Semua sudut tajam** — `border-radius: 0` di mana pun (gambar, tab, stiker, tombol).
 - Garis pemisah: 1px `--ink` (atau `--paper` di latar gelap).
 
@@ -75,7 +89,8 @@ Website portofolio Radja Ramadhan (rajoel). Dokumen ini adalah sumber kebenaran 
 
 - **Sticker** — blok `--yellow`, teks ink Arial Narrow huruf kecil, padding rapat, sudut tajam. Boleh sedikit miring (±2°) hanya saat animasi masuk.
 - **Label blok** — blok `--paper` berisi teks ink (seperti wordmark di hero).
-- **Baris sebar (spread line)** — satu baris, 3 kata: kiri / tengah / kanan, `display:flex; justify-content:space-between`, selebar container. Dipakai di **hero** dan **setiap judul section**. Contoh: `karya — 2024 — 2026`. Di HP tetap satu baris (ukuran turun), jangan dibungkus.
+- **Baris sebar (spread line)** — satu baris, 3 kata: kiri / tengah / kanan, `display:flex; justify-content:space-between`, selebar container. **Hanya dipakai di hero.** Di HP tetap satu baris (ukuran turun), jangan dibungkus.
+- **Label section** (`.label-section`) — pembuka section yang kecil (16px), rata kiri, dengan garis bawah. Contoh: `about`, `karya pilihan`, `kontak`, `ui/ux · lomba · 2026`. Section jejak tidak punya label.
 
 ---
 
@@ -122,14 +137,15 @@ Tirai transisi antar-halaman juga orange.
 - Mockup lama: `Desktop - 1.png`, `Slide 16_9 - 50.png` — jadi titik berangkat, bukan final.
 
 ### 4.3 About + sosmed (paper)
-- Judul baris sebar, misal `about — semarang — dkv`.
-- Nama lengkap **radja daffa ramadhan** sebagai headline Swiss multi-baris.
-- Paragraf bio (sudah diproofread, lihat §7) menggantung di kolom kanan.
+- Label section kecil `about` saja.
+- **Potret** di kiri nama (urutan: foto → nama → bio): kotak 3:4 bersudut tajam, lebar ±160px, stiker kuning **halo!** di sudut kanan atas. Di HP foto di atas nama. Sumber: `src/assets/about/` (sementara memakai foto hero yang dipotong ke wajah).
+- Nama lengkap **radja daffa ramadhan** sebagai headline dekoratif multi-baris (maks 64px).
+- Paragraf bio (sudah diproofread, lihat §7) menempel 48px di kanan nama, lebar maks 46 karakter.
 - Sosmed: Instagram `@joel.rmdhn`, LinkedIn `Radja Ramadhan`, email `radjaramadhan.jul@gmail.com`. Ikon monokrom ink — **bukan** warna brand (LinkedIn biru dilarang).
 - **Nomor HP tidak ditampilkan** di mana pun di web (meski ada di PDF).
 
 ### 4.4 Prestasi (orange)
-- Tiga kolom ala PDF: **experience · achievement · education**. Baris dipisah garis 1px ink. Di HP kolom bertumpuk.
+- Tanpa label atau baris sebar di atasnya. Tiga kolom ala PDF: **experience · achievement · education**. Judul kolom dekoratif; nama perusahaan/lomba pakai `.info` (Arial tebal 20px). Baris dipisah garis 1px ink. Di HP kolom bertumpuk.
 - Peringkat (juara 1 / harapan 2 / runner-up) dalam **stiker kuning**.
 
 | experience | achievement | education |
@@ -139,16 +155,16 @@ Tirai transisi antar-halaman juga orange.
 | Nasareka — graphic designer — jun 2025 | Runner-up Hipster 10th IndonesiaNEXT — 2026 | |
 
 ### 4.5 Karya (paper) — Home
-1. **3 karya unggulan besar**: PrimaLinc App, Poster PEKSIMINAS, Poster PEKSIMIDA. Gambar besar + judul huruf kecil + stiker prestasi, ditata **asimetris** di grid 12 kolom (ukuran dan posisi beda-beda).
-2. **Tab kategori bertumpuk** di bawahnya, **tertutup** saat dimuat. Isinya karya **selain** 3 unggulan + link `lihat semua ui/ux →` (membuka `/karya` dengan tab itu terbuka, mis. `/karya#ui-ux`).
+1. **3 karya unggulan**: PrimaLinc App, Poster Peksiminas, Poster Peksimida. Berjajar **rata dan urut** (01 02 03), masing-masing 4 kolom, gambar 4:3 + judul `.info` + stiker prestasi. Di HP jadi daftar: thumbnail 120px di kiri, teks di kanan.
+2. **Tab kategori bertumpuk** di bawahnya, **tertutup** saat dimuat. Isinya karya **selain** 3 unggulan + link `lihat semua ui/ux →` (membuka archive `/karya` dengan filter itu aktif, mis. `/karya#ui-ux`).
+3. Klik karya mana pun (unggulan maupun daftar tab) membuka **popup detail** (§4.10), bukan pindah halaman.
 
 ### 4.6 Tab kategori bertumpuk (komponen utama)
 - Kategori: `01 ui/ux` · `02 branding` · `03 poster` · `04 social media`.
-- Bentuk **tab map** bersudut tajam: tiap tab menumpuk dan memotong kata di tab sebelumnya (referensi "01. strategy / 02. design / 03. change").
-- **Accordion**: klik → tab terangkat, latar jadi **orange**, isi terbuka (thumbnail + judul + stiker prestasi per karya). **Satu tab terbuka dalam satu waktu.**
-- `/karya`: tab pertama terbuka saat dimuat, isi daftar **lengkap**.
+- Bentuk **tab map** bersudut tajam: tiap tab menumpuk di atas tab sebelumnya. Nama tab Arial maks 80px, kapital di awal (`UI/UX`, `Branding`). Yang terpotong hanya ekor huruf (p, g, y); badan huruf harus utuh.
+- **Accordion**: klik → tab terangkat, latar jadi **orange**, isi terbuka berupa **daftar**: satu baris per karya berisi thumbnail kecil 4:3 (140px, HP 96px), judul `.info`, kategori/tahun, stiker prestasi, dan panah →. Klik baris membuka case study. **Satu tab terbuka dalam satu waktu.**
 - Aksesibilitas: tab = `<button aria-expanded aria-controls>`, bisa dengan keyboard, fokus terlihat.
-- HP: tab tetap bertumpuk; isi terbuka menampilkan thumbnail selalu (tidak ada hover).
+- HP: tab tetap bertumpuk; telinga nomor pindah ke sisi kanan supaya tidak menutupi nama tab. Isi terbuka tetap berupa daftar thumbnail (tidak ada hover).
 
 ### 4.7 picture — dokumentasi (ink)
 - Kata raksasa **`picture`** huruf kecil, Arial Narrow selebar layar, warna paper.
@@ -158,27 +174,34 @@ Tirai transisi antar-halaman juga orange.
 - HP: satu baris foto yang bisa di-swipe, caption di bawah tiap foto.
 
 ### 4.8 Footer kontak (orange)
-- Headline besar ajakan kontak (copy: Keputusan terbuka #2).
-- Email besar yang bisa diklik, IG, LinkedIn.
-- CTA utama **unduh pdf**.
+- Label section `kontak`. Headline dekoratif "ayo ngobrol" maks 72px.
+- Email `.info` (28–32px) yang bisa diklik di kiri; IG dan LinkedIn di kanan.
+- CTA **lihat pdf portofolio** dengan ikon mata, membuka PDF di tab baru. Unduhan langsung ada di nav.
 - Baris kecil: `© 2026 radja ramadhan`.
 
 ### 4.9 Halaman Karya `/karya`
-- Judul baris sebar `karya — 4 kategori — 2024–2026`.
-- Tab kategori (§4.6) dengan daftar lengkap. Hash URL membuka tab tertentu.
+**Archive ala Behance.**
+- Label section `archive · 4 kategori · 5 karya`, lalu judul `.info` "Semua karya" (maks 48px).
+- **Filter tab map menyamping**: `Semua · UI/UX · Branding · Poster · Social Media`, tiap tombol dengan jumlah karya. Yang aktif berlatar **orange** dan menyatu dengan garis panel di bawahnya. Default "Semua". Hash URL memilih filter (`/karya#poster`); klik filter menulis hash (replaceState, tanpa menambah riwayat).
+- **Grid** 3 kolom (HP 2): thumbnail 4:3, judul `.info`, kategori/tahun, stiker prestasi. Karya tanpa gambar tetap tampil dengan blok "gambar menyusul".
+- Aksesibilitas: filter = `<button aria-pressed>` dalam `role="group"`.
 
-### 4.10 Case study `/karya/[slug]`
-Mengikuti struktur PDF:
+### 4.10 Detail karya: popup + halaman `/karya/[slug]`
+Klik karya membuka **popup ala Behance**: panel paper di tengah (maks 1100px) di atas latar gelap transparan, digulir di dalam panel; di HP layar penuh. URL berganti ke `/karya/slug/` (bisa dibagikan). Tutup dengan ×, Esc, klik di luar panel, atau tombol back; forward membukanya lagi. "Karya berikutnya" di dalam popup mengganti isinya tanpa menambah riwayat. Membuka URL itu langsung menampilkan **halaman biasa** dengan isi yang sama.
 
-1. **Judul raksasa** huruf kecil + **baris meta**: peran · durasi · tahun · prestasi (stiker).
-2. **Visual utama full-bleed**.
+Isi (komponen `DetailKarya`, dipakai popup dan halaman):
+
+1. Label section (kategori · sumber · tahun), **judul `.info`** (maks 48px) + **baris meta**: peran · durasi · tahun · prestasi (stiker).
+2. **Cover** 16:9.
 3. **ideas?** — masalah / brief.
-4. **proses desain** 01 · 02 · 03.
-5. **Galeri hasil** (grid Swiss, ukuran bervariasi).
-6. **improvement / catatan AI** — refleksi jujur (kekuatan pembeda dari portofolio "slop").
-7. **Karya berikutnya** — judul besar, klik → tirai orange ke karya itu.
+4. **proses** 01 · 02 · 03 (teks), lalu **blok archive** (lihat di bawah).
+5. **Galeri hasil** — gambar besar bertumpuk ala Behance.
+6. Kecil di bawah galeri: **improvement**, **catatan AI**, tautan **coba prototype di Figma ↗** bila ada.
+7. **Karya berikutnya** — judul `.info`.
 
-Khusus PrimaLinc App: **prototype Figma** di dalam bingkai HP. Iframe **baru dimuat setelah klik "coba prototype"** (performa). Di HP: tombol buka di tab baru.
+**Blok archive**: latar ink, kata dekoratif **`archive`** (Arial Narrow, melebar saat digulir) dengan foto proses yang bergeser menyamping melewatinya, sebagian di depan dan sebagian di belakang kata, seperti section picture. Tanpa caption. Tidak tampil bila karya belum punya foto proses. Di HP jadi satu baris foto yang bisa di-swipe.
+
+**Foto proses** disimpan di `src/assets/karya/<slug>/proses/` (webp, sisi terpanjang maks 1600px) dan didaftarkan di frontmatter `prosesFoto` (src + alt). File asli JPG disimpan di `foto-asli/` (tidak masuk git).
 
 ---
 

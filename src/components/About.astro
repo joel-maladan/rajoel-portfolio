@@ -1,6 +1,9 @@
 ---
-import SpreadLine from "./SpreadLine.astro";
+import { Image } from "astro:assets";
 import Ikon from "./Ikon.astro";
+import Sticker from "./Sticker.astro";
+// Sementara memakai foto hero. Ganti dengan potret baru di src/assets/about/ begitu fotonya ada.
+import potret from "../assets/hero/rajoel.webp";
 import { profil } from "../data/profil";
 
 const [depan, tengah, belakang] = profil.namaLengkap.split(" ");
@@ -8,10 +11,13 @@ const { kontak } = profil;
 ---
 
 <section id="about" class="about" data-tema="paper" aria-labelledby="judul-about">
-  <div class="about__atas">
-    <SpreadLine kiri="about" tengah={profil.kota} kanan="dkv udinus" />
-  </div>
-  <div class="grid about__isi">
+  <p class="about__atas label-section">about</p>
+  <div class="about__isi">
+    <figure class="about__foto" data-reveal="gambar">
+      <Image src={potret} alt="Potret Radja Ramadhan, tersenyum dengan kacamata bulat." widths={[200, 320, 480]} sizes="160px" />
+      <span class="sapuan" aria-hidden="true"></span>
+      <Sticker class="about__stiker">halo!</Sticker>
+    </figure>
     <h2 id="judul-about" class="about__nama display" data-reveal="baris">
       <span>{depan}</span>{" "}
       <span>{tengah}</span>{" "}
@@ -38,28 +44,58 @@ const { kontak } = profil;
 
 <style>
   .about {
-    padding-block: clamp(80px, 12vw, 180px) clamp(80px, 10vw, 160px);
+    padding-block: clamp(80px, 10vw, 140px);
   }
   .about__atas {
+    margin-inline: var(--margin);
+  }
+  /* Teks menempel ke nama (jarak 48px), supaya mata tidak loncat ke ujung kanan. */
+  .about__isi {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px 48px;
+    margin-top: clamp(40px, 5vw, 72px);
     padding-inline: var(--margin);
   }
-  .about__isi {
-    margin-top: clamp(40px, 6vw, 96px);
-    row-gap: 48px;
+  /* Foto kira-kira setinggi tiga baris nama. Stiker menempel di sudut kanan atas. */
+  .about__foto {
+    position: relative;
+    flex: none;
+    width: clamp(120px, 11vw, 160px);
+    aspect-ratio: 3 / 4;
+    background: var(--orange);
+  }
+  .about__foto :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 12%;
+  }
+  .about__foto .sapuan {
+    position: absolute;
+    inset: 0;
+    background: var(--orange);
+    transform: scaleX(0);
+    pointer-events: none;
+  }
+  .about__foto :global(.about__stiker) {
+    position: absolute;
+    top: -12px;
+    right: -18px;
+    z-index: 1;
   }
   .about__nama {
-    grid-column: 1 / 8;
-    font-size: clamp(76px, 12.4vw, 210px);
+    flex: none;
+    font-size: var(--ukuran-dekor);
   }
   .about__nama span {
     display: block;
   }
   .about__teks {
-    grid-column: 9 / 13;
-    padding-top: 0.6em;
+    max-width: 46ch;
   }
   .sosmed {
-    margin-top: 40px;
+    margin-top: 32px;
     border-top: 1px solid var(--ink);
   }
   .sosmed li {
@@ -69,23 +105,21 @@ const { kontak } = profil;
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 14px 0;
-    font-family: var(--font-display);
-    font-size: 18px;
+    padding: 12px 0;
+    font-size: 17px;
     text-decoration: none;
   }
   .sosmed a:hover {
     background: var(--yellow);
   }
 
-  @media (max-width: 1023px) {
-    .about__nama {
-      grid-column: 1 / -1;
+  @media (max-width: 767px) {
+    .about__isi {
+      flex-direction: column;
+      gap: 28px;
     }
-    .about__teks {
-      grid-column: 1 / -1;
-      max-width: 62ch;
-      padding-top: 0;
+    .about__foto {
+      width: 140px;
     }
   }
 </style>

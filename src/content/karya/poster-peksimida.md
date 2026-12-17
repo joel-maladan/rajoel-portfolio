@@ -1,5 +1,5 @@
 ---
-title: poster peksimida
+title: Poster Peksimida
 category: poster
 featured: true
 order: 4
